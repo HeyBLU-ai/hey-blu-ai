@@ -370,7 +370,7 @@ function Pilot() {
 
 /* ---------- 8. Competition ---------- */
 const COMPETITORS = [
-  ['WIN SmartPark', 'Baseline cameras, call on a board', '$6,500 / field / yr', 'Tournaments, HS, college'],
+  ['WIN SmartPark', 'Baseline cameras, LED board, game-day staff', '$6,500 / field / yr', 'Tournaments, HS, college'],
   ['Musco Umpire-Assist', 'Stereo cameras on a light pole', 'Quote only', 'Lit facilities'],
   ['GameChanger + Pixellot', 'Streaming cameras, no calls', 'Free in pilot', 'Rec leagues'],
   ['Magnus RECON', 'Portable training tracker', '$10,500', 'Coaches'],
@@ -480,13 +480,14 @@ function Raise() {
   const timeline = [
     ['2022', '$45M raised'],
     ['2025', 'Buys Blast Motion'],
-    ['2025', 'Launches SmartPark'],
-    ['2026', '$15M to fund field hardware'],
+    ['2025', 'Buys Yakkertech cameras'],
+    ['2026', 'SmartPark installs begin'],
+    ['2026', '$15M credit line'],
   ]
   const groups = [
     ['Field owners', 'Unrivaled Sports · Capacity Sports · EL1', 'Pilot fields and a check'],
-    ['Platform builders', "Elysian Park · Dick's / GameChanger · TeamSnap", 'A camera at every plate for their apps'],
-    ['Team-owner funds', 'TNC (Pirates) · Eberg (Marlins) · Ryan Sports', 'Youth ABS, the year after MLB'],
+    ['Platform builders', "Dick's / GameChanger · TeamSnap · Diamond Kinetics", 'A camera at every plate for their apps'],
+    ['MLB team owners', 'Dodgers (Elysian Park) · Astros · Giants', 'They already fund youth tech and town fields'],
   ]
   return (
     <div className="slide">
@@ -548,7 +549,7 @@ export const SLIDES = [
   },
   {
     title: 'Competition', Component: Competition,
-    notes: 'WIN is the only one calling pitches on fields today, at $6,500 a year. Musco sells to lit facilities. GameChanger streams but does not call. Slide the years: a league saves $10,500 over three years with us.',
+    notes: 'WIN is the only one calling pitches on fields today, at $6,500 a year. Its own setup guide calls for a scorekeeper and a field operator at every game, plus an LED board the umpire reads. Ours is a computer the league plugs in and a call in the umpire\'s ear. Musco sells to lit facilities. GameChanger streams but does not call. Slide the years: a league saves $10,500 over three years with us.',
   },
   {
     title: 'The opportunity', Component: Opportunity, dark: true,
@@ -556,6 +557,6 @@ export const SLIDES = [
   },
   {
     title: 'The raise', Component: Raise,
-    notes: 'WIN Reality is the company to beat. It raised $45M, bought Blast Motion, the best-known bat sensor, launched SmartPark to call pitches on fields, and took a $15M credit line to pay for that hardware. It is building one company that owns the swing and the field. Everyone else with money in youth baseball has a gap on the field. Three groups. Field owners like Unrivaled run big youth complexes: they give us pilot fields and invest. Platform builders like Elysian, which backs Diamond Kinetics, Blast\'s direct competitor, want a camera at every plate feeding their apps: that is their answer to WIN. Team-owner funds like the Pirates\' and Marlins\' owners see automated calls coming to youth ball after MLB. The ask: $1.5M to prove it works and install 10 fields, and the lead investor picks the fields, so their own facilities become our first customers. Unlike WIN, towns and sponsors buy our hardware, so the money builds product, not inventory.',
+    notes: 'WIN Reality is the company to beat. It raised $45M, bought Blast Motion, the best-known bat sensor, then bought Yakkertech, the camera company behind its pitch calling. SmartPark installs began this year, paid for with a $15M credit line. Read WIN\'s own materials: every SmartPark game feeds players into its paid training apps (VR, SwingAI, Blast). The field is the funnel; the subscriptions are the business. Everyone else with money in youth baseball has no answer on the field. Three groups. Field owners like Unrivaled run big youth complexes: they give us pilot fields and invest. Platform builders like GameChanger, TeamSnap and Diamond Kinetics, Blast\'s direct competitor, want a camera at every plate feeding their apps. MLB team owners: the Dodgers\' owners invest through Elysian Park, which backs Diamond Kinetics. The Astros and Giants already rebuild town fields with corporate sponsors, which is exactly our donated-BLU-Bolt model, and the Giants run Junior Giants leagues across Northern California, where our first towns are. The ask: $1.5M to prove it works and install 10 fields, and the lead investor picks the fields, so their own facilities become our first customers. Unlike WIN, towns and sponsors buy our hardware, so the money builds product, not inventory.',
   },
 ]
