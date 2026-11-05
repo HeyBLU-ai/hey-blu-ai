@@ -23,6 +23,7 @@ function slideFromHash() {
 
 export default function App() {
   const [idx, setIdx] = useState(slideFromHash)
+  const [notes, setNotes] = useState(false)
   const scale = useStageScale()
   const touch = useRef(null)
 
@@ -42,6 +43,7 @@ export default function App() {
       if (e.key === 'Home') go(0)
       if (e.key === 'End') go(SLIDES.length - 1)
       if (e.key === 'f' || e.key === 'F') toggleFullscreen()
+      if (e.key === 'n' || e.key === 'N') setNotes((v) => !v)
     }
     const onHash = () => setIdx(slideFromHash())
     window.addEventListener('keydown', onKey)
@@ -70,6 +72,12 @@ export default function App() {
         <div className="slide-anim" key={idx}>
           <Slide />
         </div>
+        {notes && (
+          <aside className="notes">
+            <div className="kicker">Talk track · {SLIDES[idx].title}</div>
+            <p>{SLIDES[idx].notes}</p>
+          </aside>
+        )}
         <footer className="chrome">
           <div className="brand"><Bolt size={22} /> BLU Bolt <span>·</span> Strike Zone</div>
           <div className="dots">
@@ -87,6 +95,7 @@ export default function App() {
             <button onClick={() => go((i) => i - 1)} disabled={idx === 0} aria-label="Previous">‹</button>
             <span>{idx + 1} / {SLIDES.length}</span>
             <button onClick={() => go((i) => i + 1)} disabled={idx === SLIDES.length - 1} aria-label="Next">›</button>
+            <button className={`talk ${notes ? 'on' : ''}`} onClick={() => setNotes((v) => !v)} title="Talk track (N)">Talk track</button>
             <button onClick={toggleFullscreen} aria-label="Full screen" title="Full screen (F)">⛶</button>
           </div>
         </footer>

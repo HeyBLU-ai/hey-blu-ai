@@ -159,7 +159,7 @@ function Model() {
       <div className="split">
         <div className="card big">
           <div className="label"><Bolt size={18} /> The BLU Bolt · Town</div>
-          <b className="price"><Count to={3900} format={(n) => '~' + usd(n)} /></b>
+          <b className="price"><Count to={3900} format={(n) => '~' + usd(n)} /><sup>*</sup></b>
           <div className="sub">one time · donated or bought</div>
           <ul>
             <li>A local sponsor donates it, gets a plaque</li>
@@ -180,6 +180,7 @@ function Model() {
           </ul>
         </div>
       </div>
+      <p className="foot">* Bulk price on 50-unit orders, after the pilot. Pilot units cost more (see First towns).</p>
     </div>
   )
 }
@@ -255,6 +256,14 @@ function Cost() {
 }
 
 /* ---------- 6. Partners ---------- */
+const LINKS = {
+  tapco: 'https://www.tapconet.com/product/evolution-12fm-full-matrix-radar-feedback-sign',
+  carmanah: 'https://carmanah.com/product/r920-e-solar-rectangular-rapid-flashing-beacon/',
+  buyboard: 'https://www.tapconet.com/contracts',
+  omnia: 'https://www.omniapartners.com/suppliers/traffic-and-parking-control-co-inc/public-sector',
+  sourcewell: 'https://www.radarsign.com/sourcewell/',
+}
+
 function Partners() {
   return (
     <div className="slide">
@@ -262,19 +271,38 @@ function Partners() {
       <div className="split">
         <div className="card big">
           <div className="label">Town side</div>
-          <h2>TAPCO · Carmanah</h2>
+          <h2>TAPCO · Carmanah · Radarsign</h2>
+          <div className="links">
+            Closest products today:{' '}
+            <a href={LINKS.tapco} target="_blank" rel="noreferrer">TAPCO solar speed sign</a> ·{' '}
+            <a href={LINKS.carmanah} target="_blank" rel="noreferrer">Carmanah solar crosswalk beacon</a>
+          </div>
           <Step n="1">We spec the BLU Bolt with their OEM team.</Step>
-          <Step n="2">Listed on HGACBuy, BuyBoard, Sourcewell.</Step>
+          <Step n="2">
+            <span>Sold on co-op contracts towns already use:{' '}
+              <a href={LINKS.buyboard} target="_blank" rel="noreferrer">BuyBoard</a>,{' '}
+              <a href={LINKS.omnia} target="_blank" rel="noreferrer">OMNIA</a>,{' '}
+              <a href={LINKS.sourcewell} target="_blank" rel="noreferrer">Sourcewell</a>.
+            </span>
+          </Step>
           <Step n="3">City engineer signs off on their pole packet.</Step>
           <Step n="4">Vendor drop-ships to the field.</Step>
         </div>
         <div className="card big navy">
           <div className="label">League side</div>
           <h2>NVIDIA Jetson distributor</h2>
-          <Step n="1">One master image: HeyBLU plus models.</Step>
-          <Step n="2">Distributor flashes the computer.</Step>
+          <Step n="1">
+            <span>One <em>“master image”</em>
+              <small className="def">a single copy of all the software: HeyBLU plus the ball-tracking models</small>
+            </span>
+          </Step>
+          <Step n="2">
+            <span>Distributor <em>“flashes”</em> the computer
+              <small className="def">copies the master image onto every computer before it ships</small>
+            </span>
+          </Step>
           <Step n="3">Ships straight to the league.</Step>
-          <Step n="4">League plugs it in. Done.</Step>
+          <Step n="4"><b>League: Plug &amp; Play.</b></Step>
         </div>
       </div>
     </div>
@@ -282,7 +310,19 @@ function Partners() {
 }
 
 /* ---------- 7. Pilot ---------- */
+const PILOT = [
+  ['Two sealed high-speed cameras + lenses', 3000],
+  ['Solar power kit, one-off', 2000],
+  ['Custom mounts and fabrication', 1200],
+  ['Switch, cable, enclosure', 800],
+  ['Install crew and lift', 1500],
+  ['Game Kit computer + earpiece', 1500],
+  ['Contingency', 1000],
+]
+const PILOT_TOTAL = PILOT.reduce((a, [, v]) => a + v, 0)
+
 function Pilot() {
+  const [open, setOpen] = useState(false)
   const signers = [
     ['Parks & Rec Director', 'Accepts the donation'],
     ['City Engineer', "Approves the vendor's pole packet"],
@@ -302,17 +342,28 @@ function Pilot() {
           ))}
           <p className="accent strong">The league president comes to the meeting.</p>
         </div>
-        <div className="card big navy">
+        <div className="card big navy clickable" onClick={() => setOpen((o) => !o)} title="Click to flip">
           <div className="label">HeyBLU donates field one</div>
-          <b className="price"><Count to={7700} format={(n) => '~' + usd(n)} /></b>
-          <div className="sub">BLU Bolt + BLU Game Kit, one field per town</div>
-          <Step n="1">Get the vendor's pole packet</Step>
-          <Step n="2">Send a one-page donation letter</Step>
-          <Step n="3">Meet Parks and the league president</Step>
-          <Step n="4">Install for spring 2027</Step>
-          <Step n="5">Photos, testimonials, press</Step>
+          <b className="price"><Count to={PILOT_TOTAL} format={(n) => '~' + usd(n)} /><sup>*</sup></b>
+          <div className="sub">per field · BLU Bolt + BLU Game Kit · {open ? 'click to close' : 'click for the breakdown'}</div>
+          {open ? (
+            <div className="breakdown">
+              {PILOT.map(([k, v]) => (
+                <div key={k}><span>{k}</span><b>{usd(v)}</b></div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <Step n="1">Get the vendor's pole packet</Step>
+              <Step n="2">Send a one-page donation letter</Step>
+              <Step n="3">Meet Parks and the league president</Step>
+              <Step n="4">Install for spring 2027</Step>
+              <Step n="5">Photos, testimonials, press</Step>
+            </>
+          )}
         </div>
       </div>
+      <p className="foot">* Estimate for one-off pilot units: retail parts, custom mounts, and install labor, with no volume pricing. Two towns ≈ {usd(PILOT_TOTAL * 2)}.</p>
     </div>
   )
 }
@@ -413,9 +464,12 @@ function Opportunity() {
           </div>
         </div>
       </div>
+      <div className="kicker next-kicker">Next steps</div>
       <div className="next">
-        <div><h3>1 · Call TAPCO and Carmanah</h3><p>Price the BLU Bolt, get their pole packet.</p></div>
-        <div><h3>2 · Call ten league presidents</h3><p>Test $3,000 a year.</p></div>
+        <div><h3><span>1</span>Call TAPCO and Carmanah</h3><p>Price the BLU Bolt. Get their pole packet.</p></div>
+        <div><h3><span>2</span>Call ten league presidents</h3><p>Test $3,000 a year.</p></div>
+        <div><h3><span>3</span>Call three towns</h3><p>Parks &amp; Rec or officials: who owns field ops, purchasing, and which vendors.</p></div>
+        <div><h3><span>4</span>Call five middle schools with fields</h3><p>Who owns field ops and purchasing.</p></div>
       </div>
     </div>
   )
@@ -464,14 +518,44 @@ function Raise() {
 }
 
 export const SLIDES = [
-  { title: 'BLU Bolt', Component: Title, dark: true },
-  { title: 'Why now', Component: WhyNow },
-  { title: 'The product', Component: Product },
-  { title: 'The model', Component: Model },
-  { title: 'The BLU Bolt', Component: Cost },
-  { title: 'Partners', Component: Partners },
-  { title: 'First towns', Component: Pilot },
-  { title: 'Competition', Component: Competition },
-  { title: 'The opportunity', Component: Opportunity, dark: true },
-  { title: 'The raise', Component: Raise },
+  {
+    title: 'BLU Bolt', Component: Title, dark: true,
+    notes: 'There are about 127,000 baseball fields in the U.S. We charge $3,000 per field per year. If every field subscribed, that is $380 million a year. Nobody gets all of them; the point is the size of the ceiling.',
+  },
+  {
+    title: 'Why now', Component: WhyNow,
+    notes: 'Three things changed. MLB now calls pitches with cameras, so parents and leagues accept it. Umpires are short: 79% of officials work extra games. And WIN already charges $6,500 a field, so we know fields will pay. WIN and Musco sell to big complexes. The Saturday town field has no product.',
+  },
+  {
+    title: 'The product', Component: Product,
+    notes: 'Two cameras, each with one job. The one behind the plate decides inside or outside. The one on the side fence decides high or low. A computer at the field makes the call and speaks it into the umpire\'s earpiece. Solar powers it, and the cameras only wake up on game day.',
+  },
+  {
+    title: 'The model', Component: Model,
+    notes: 'Two buyers, two checks. The town owns the hardware on the fence, like it owns a crosswalk light. A local sponsor can donate it. The league pays us $3,000 a year, and the computer is included in year one. The bulk town price comes after the pilot.',
+  },
+  {
+    title: 'The BLU Bolt', Component: Cost,
+    notes: 'Toggle between first units and 50-unit orders. At volume the town pays about $3,900, which is less than the crosswalk beacons towns already buy. Where the backstop already has power, it is about $900 less.',
+  },
+  {
+    title: 'Partners', Component: Partners,
+    notes: 'We do not build or ship hardware. Town side: the same companies that sell solar speed signs and crosswalk beacons build the BLU Bolt and sell it on purchasing contracts towns already use, so no new bid. League side: a computer distributor copies our software onto each computer and ships it to the league. The league plugs it in.',
+  },
+  {
+    title: 'First towns', Component: Pilot,
+    notes: 'The town accepts the BLU Bolt as a donation, so it needs three signatures and no bid. We bring the league president, because leagues carry weight in these towns. We pay for the first field in each town: about $11,000, because pilot units are one-offs at retail prices. Click the price for the breakdown.',
+  },
+  {
+    title: 'Competition', Component: Competition,
+    notes: 'WIN is the only one calling pitches on fields today, at $6,500 a year. Musco sells to lit facilities. GameChanger streams but does not call. Slide the years: a league saves $10,500 over three years with us.',
+  },
+  {
+    title: 'The opportunity', Component: Opportunity, dark: true,
+    notes: 'Drag the sliders. 100 fields is $300K a year, which is 20 towns with 5 fields each. 10,000 fields, under 8% of U.S. fields, is $30M a year. Next steps are four sets of calls: the vendors, league presidents, three towns, and five middle schools with fields.',
+  },
+  {
+    title: 'The raise', Component: Raise,
+    notes: 'WIN Reality is the company to beat. It raised $45M, bought Blast Motion, the best-known bat sensor, launched SmartPark to call pitches on fields, and took a $15M credit line to pay for that hardware. It is building one company that owns the swing and the field. Everyone else with money in youth baseball has a gap on the field. Three groups. Field owners like Unrivaled run big youth complexes: they give us pilot fields and invest. Platform builders like Elysian, which backs Diamond Kinetics, Blast\'s direct competitor, want a camera at every plate feeding their apps: that is their answer to WIN. Team-owner funds like the Pirates\' and Marlins\' owners see automated calls coming to youth ball after MLB. The ask: $1.5M to prove it works and install 10 fields, and the lead investor picks the fields, so their own facilities become our first customers. Unlike WIN, towns and sponsors buy our hardware, so the money builds product, not inventory.',
+  },
 ]
