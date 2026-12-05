@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="robots" content="noindex, nofollow">
     <title>Facility Leaderboard (preview) — HeyBLU</title>
     <link rel="icon" href="/images/heyblu-favicon.ico">
@@ -34,6 +37,7 @@
 
         .screen {
             height: 100vh;
+            height: 100dvh;
             display: grid;
             grid-template-rows: calc(var(--u) * 11) 1fr calc(var(--u) * 7);
             padding: calc(var(--u) * 3) calc(var(--u) * 6) calc(var(--u) * 2);
@@ -113,6 +117,46 @@
         .hint { position: fixed; right: calc(var(--u) * 2); bottom: calc(var(--u) * 2); font-size: calc(var(--u) * 1.6); color: var(--ink-dim); background: rgba(2,6,23,.9); border: 1px solid var(--line); border-radius: 8px; padding: calc(var(--u) * 0.8) calc(var(--u) * 1.4); opacity: 0; transition: opacity .3s; pointer-events: none; }
         body.show-cursor .hint { opacity: 1; }
 
+
+        .touch-hint {
+            position: fixed; left: 50%; bottom: calc(var(--u) * 14); transform: translateX(-50%);
+            font-size: calc(var(--u) * 2); font-weight: 600; color: var(--ink); background: rgba(11, 18, 38, .94);
+            border: 1px solid var(--line); border-radius: 999px; padding: calc(var(--u) * 1) calc(var(--u) * 2.4);
+            white-space: nowrap; opacity: 0; transition: opacity .4s; pointer-events: none;
+        }
+        .touch-hint.on { opacity: 1; }
+
+        /* Phone in portrait: same boards, stacked header, bigger text relative to the screen width */
+        @media (orientation: portrait) {
+            :root { --u: min(1.3vw, 0.6vh); }
+            .screen {
+                grid-template-rows: auto 1fr auto;
+                padding: calc(var(--u) * 2.5 + env(safe-area-inset-top)) calc(var(--u) * 3) calc(var(--u) * 2 + env(safe-area-inset-bottom));
+                gap: calc(var(--u) * 1.6);
+            }
+            .brand { gap: calc(var(--u) * 2); }
+            .brand img { height: calc(var(--u) * 5); }
+            .facility { font-size: calc(var(--u) * 2.8); }
+            .facility small { font-size: calc(var(--u) * 1.4); }
+            .sample-pill { font-size: calc(var(--u) * 1.4); padding: calc(var(--u) * 0.6) calc(var(--u) * 1.4); }
+            .board { gap: calc(var(--u) * 1.6); }
+            .board-head { flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1.4); }
+            .board-title { font-size: calc(var(--u) * 5.6); }
+            .board-sub { font-size: calc(var(--u) * 2.3); margin-top: calc(var(--u) * 0.6); }
+            .chip { font-size: calc(var(--u) * 2.4); padding: calc(var(--u) * 0.8) calc(var(--u) * 2); }
+            .rows { gap: calc(var(--u) * 0.8); }
+            .row { grid-template-columns: calc(var(--u) * 4.6) minmax(0, 1fr) auto; gap: calc(var(--u) * 1.6); padding: 0 calc(var(--u) * 2) 0 calc(var(--u) * 1.2); }
+            .rank { width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2); font-size: calc(var(--u) * 2.3); }
+            .who .name { font-size: calc(var(--u) * 3.3); }
+            .who .meta { font-size: calc(var(--u) * 1.9); }
+            .val b { font-size: calc(var(--u) * 4.4); }
+            .val span { font-size: calc(var(--u) * 1.9); }
+            .foot { grid-template-rows: calc(var(--u) * 0.5) auto; }
+            .foot-row { flex-wrap: wrap; row-gap: calc(var(--u) * 0.8); font-size: calc(var(--u) * 1.9); }
+            .foot-row > div:nth-child(2) { order: 3; width: 100%; font-size: calc(var(--u) * 1.7); }
+            .touch-hint { bottom: calc(var(--u) * 1.2 + env(safe-area-inset-bottom)); background: var(--blue); border-color: var(--blue); }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .board, .row .fill { transition: none; }
         }
@@ -140,6 +184,7 @@
         </footer>
     </div>
     <div class="hint">Preview controls: ← → change board · space pause · F full screen</div>
+    <div class="touch-hint" id="touch-hint">Tap or swipe to change boards</div>
 
     <script>
     (function () {
@@ -332,6 +377,26 @@
                 if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
             }
         });
+
+
+        // ---------- Phone controls: tap right/left side or swipe to change boards ----------
+        var touchStart = null;
+        document.addEventListener('touchstart', function (e) {
+            touchStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        }, { passive: true });
+        document.addEventListener('touchend', function (e) {
+            if (!touchStart || !e.changedTouches.length) return;
+            var dx = e.changedTouches[0].clientX - touchStart.x, dy = e.changedTouches[0].clientY - touchStart.y;
+            var x = touchStart.x;
+            touchStart = null;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { show(current + (dx < 0 ? 1 : -1)); }
+            else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) { show(current + (x < window.innerWidth * 0.33 ? -1 : 1)); }
+        }, { passive: true });
+        if (window.matchMedia('(hover: none)').matches) {
+            var hint = document.getElementById('touch-hint');
+            hint.classList.add('on');
+            setTimeout(function () { hint.classList.remove('on'); }, 4500);
+        }
 
         show(startIndex >= 0 ? startIndex : 0);
     })();
