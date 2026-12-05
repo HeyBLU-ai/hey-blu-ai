@@ -9,7 +9,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>LaunchPad Leader Board (preview) — HeyBLU</title>
     <link rel="icon" href="/images/heyblu-favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Orbitron:wght@600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         /*
          * Facility display page — MOCK for facility prospects.
@@ -39,7 +39,7 @@
             height: 100vh;
             height: 100dvh;
             display: grid;
-            grid-template-rows: calc(var(--u) * 13) 1fr calc(var(--u) * 7);
+            grid-template-rows: calc(var(--u) * 14.5) 1fr calc(var(--u) * 7);
             padding: calc(var(--u) * 3) calc(var(--u) * 6) calc(var(--u) * 2);
             gap: calc(var(--u) * 1.5);
         }
@@ -48,12 +48,15 @@
         .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
         .brand img { height: calc(var(--u) * 4.6); width: auto; display: block; }
         .wordmark { text-align: center; line-height: 1; }
-        .wordmark span {
-            display: block; font-family: 'Anton', 'Inter', sans-serif; font-style: italic; text-transform: uppercase;
-            font-size: calc(var(--u) * 8); letter-spacing: 0.04em; color: #fff; transform: skewX(-6deg);
-            text-shadow: 0 0 calc(var(--u) * 1.6) rgba(37, 99, 235, .75), 0 calc(var(--u) * 0.3) 0 #1d4ed8;
+        .wm-row { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 1.6); }
+        .wm-icon { height: calc(var(--u) * 10); width: auto; flex: none; }
+        #facility-name {
+            font-family: 'Orbitron', 'Inter', sans-serif; font-weight: 600; font-size: calc(var(--u) * 6.4); letter-spacing: 0.01em;
+            color: #fff; white-space: nowrap;
         }
-        .wordmark small { display: block; margin-top: calc(var(--u) * 0.6); font-size: calc(var(--u) * 2.2); font-weight: 700; letter-spacing: 0.5em; text-transform: uppercase; color: var(--ink-dim); padding-left: 0.5em; }
+        #facility-name b { font-weight: 600; color: #fff; }
+        #facility-name i { font-style: normal; color: #2f78c8; }
+        .wordmark small { display: block; margin-top: calc(var(--u) * 0.2); font-size: calc(var(--u) * 2.2); font-weight: 700; letter-spacing: 0.5em; text-transform: uppercase; color: var(--ink-dim); padding-left: 0.5em; }
         .sample-pill {
             justify-self: end; font-size: calc(var(--u) * 1.8); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
             color: var(--blue-soft); border: calc(var(--u) * 0.2) solid var(--blue); border-radius: 999px;
@@ -160,7 +163,9 @@
             }
             .top { grid-template-columns: auto 1fr auto; gap: calc(var(--u) * 1.5); }
             .brand img { height: calc(var(--u) * 3.6); }
-            .wordmark span { font-size: calc(var(--u) * 6.2); }
+            #facility-name { font-size: calc(var(--u) * 4.6); }
+            .wm-icon { height: calc(var(--u) * 7); }
+            .wm-row { gap: calc(var(--u) * 1); }
             .wordmark small { font-size: calc(var(--u) * 1.6); letter-spacing: 0.4em; }
             .sample-pill { font-size: calc(var(--u) * 1.2); padding: calc(var(--u) * 0.5) calc(var(--u) * 1.1); }
             .board { gap: calc(var(--u) * 1.6); }
@@ -195,7 +200,22 @@
     <div class="screen" id="screen">
         <header class="top">
             <div class="brand"><img src="/images/HeyBLU_logo_dark-bg.svg" alt="HeyBLU"></div>
-            <div class="wordmark"><span id="facility-name">LaunchPad</span><small>Leader Board</small></div>
+            <div class="wordmark">
+                <div class="wm-row">
+                    <svg class="wm-icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round">
+                        <g stroke="#fff" stroke-width="3.2">
+                            <circle cx="68" cy="34" r="30"/>
+                            <path d="M42 54 Q20 66 4 94" opacity=".95"/><path d="M54 64 Q40 78 28 98" opacity=".8"/><path d="M38 30 Q20 38 3 52" opacity=".7"/>
+                        </g>
+                        <g stroke="#3b82d6" stroke-width="2.8">
+                            <path d="M55 12 Q64 34 54 56"/><path d="M82 12 Q73 34 83 56"/>
+                            <path d="M57 20 l6 -1 M59 33 l6 0 M58 46 l6 1 M80 20 l-6 -1 M78 33 l-6 0 M79 46 l-6 1"/>
+                        </g>
+                    </svg>
+                    <span id="facility-name"><b>Launch</b><i>Pad</i></span>
+                </div>
+                <small>Leader Board</small>
+            </div>
             <div class="sample-pill">Sample data</div>
         </header>
 
