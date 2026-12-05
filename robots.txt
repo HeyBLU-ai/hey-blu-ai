@@ -5,5 +5,6 @@ Disallow: /daily20/admin
 Disallow: /home3
 Disallow: /home3/
 Disallow: /blubolt
+Disallow: /display
 
 Sitemap: https://heyblu.ai/sitemap.xml
