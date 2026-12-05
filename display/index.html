@@ -72,7 +72,7 @@
             transition: opacity .6s ease, transform .6s ease;
         }
         .board.in { opacity: 1; transform: none; }
-        .board.out { opacity: 0; transform: translateY(calc(var(--u) * -1.2)); }
+        .board.out { opacity: 0; transform: translateY(calc(var(--u) * -1.2)); transition: opacity .22s ease, transform .22s ease; pointer-events: none; }
 
         .board-head { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(var(--u) * 3); }
         .board-title {
@@ -379,16 +379,23 @@
 
         function show(idx) {
             idx = (idx + slides.length) % slides.length;
-            var old = stage.firstElementChild;
-            if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(function () { old.remove(); }, 650); }
+            // Only one board may ever be leaving: drop any board still fading from a fast key press or swipe.
+            var olds = Array.prototype.slice.call(stage.children);
+            var wait = olds.length ? 240 : 0;               // let the leaving board clear before the next one fades in
+            olds.forEach(function (o, i) {
+                if (i < olds.length - 1 || o.classList.contains('out')) { o.remove(); return; }
+                o.classList.remove('in'); o.classList.add('out');
+                setTimeout(function () { o.remove(); }, 260);
+            });
             var board = render(idx);
             stage.appendChild(board);
-            requestAnimationFrame(function () {
+            setTimeout(function () {
+                if (!board.isConnected || board.classList.contains('out')) return;
                 requestAnimationFrame(function () {
                     board.classList.add('in');
                     board.querySelectorAll('.fill').forEach(function (f) { f.style.width = f.dataset.w + '%'; });
                 });
-            });
+            }, wait);
             current = idx;
             renderDots(idx);
             restartTimer();
