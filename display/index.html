@@ -7,9 +7,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="robots" content="noindex, nofollow">
-    <title>Facility Leaderboard (preview) — HeyBLU</title>
+    <title>LaunchPad Leader Board (preview) — HeyBLU</title>
     <link rel="icon" href="/images/heyblu-favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         /*
          * Facility display page — MOCK for facility prospects.
@@ -39,19 +39,23 @@
             height: 100vh;
             height: 100dvh;
             display: grid;
-            grid-template-rows: calc(var(--u) * 11) 1fr calc(var(--u) * 7);
+            grid-template-rows: calc(var(--u) * 13) 1fr calc(var(--u) * 7);
             padding: calc(var(--u) * 3) calc(var(--u) * 6) calc(var(--u) * 2);
             gap: calc(var(--u) * 1.5);
         }
 
-        /* Header */
-        .top { display: flex; align-items: center; justify-content: space-between; }
-        .brand { display: flex; align-items: center; gap: calc(var(--u) * 3); }
-        .brand img { height: calc(var(--u) * 6); width: auto; }
-        .facility { font-size: calc(var(--u) * 3.2); font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
-        .facility small { display: block; font-size: calc(var(--u) * 1.7); font-weight: 600; color: var(--ink-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: calc(var(--u) * 0.3); }
+        /* Header: facility name is the hero, centred; HeyBLU sits small on the left */
+        .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+        .brand img { height: calc(var(--u) * 4.6); width: auto; display: block; }
+        .wordmark { text-align: center; line-height: 1; }
+        .wordmark span {
+            display: block; font-family: 'Anton', 'Inter', sans-serif; font-style: italic; text-transform: uppercase;
+            font-size: calc(var(--u) * 8); letter-spacing: 0.04em; color: #fff; transform: skewX(-6deg);
+            text-shadow: 0 0 calc(var(--u) * 1.6) rgba(37, 99, 235, .75), 0 calc(var(--u) * 0.3) 0 #1d4ed8;
+        }
+        .wordmark small { display: block; margin-top: calc(var(--u) * 0.6); font-size: calc(var(--u) * 2.2); font-weight: 700; letter-spacing: 0.5em; text-transform: uppercase; color: var(--ink-dim); padding-left: 0.5em; }
         .sample-pill {
-            font-size: calc(var(--u) * 1.8); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+            justify-self: end; font-size: calc(var(--u) * 1.8); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
             color: var(--blue-soft); border: calc(var(--u) * 0.2) solid var(--blue); border-radius: 999px;
             padding: calc(var(--u) * 0.8) calc(var(--u) * 2);
         }
@@ -68,15 +72,35 @@
         .board.out { opacity: 0; transform: translateY(calc(var(--u) * -1.2)); }
 
         .board-head { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(var(--u) * 3); }
-        .board-title { font-size: calc(var(--u) * 6.4); font-weight: 900; letter-spacing: -0.025em; line-height: 1; }
+        .board-title {
+            font-family: 'Anton', 'Inter', sans-serif; font-style: italic; text-transform: uppercase;
+            font-size: calc(var(--u) * 7.4); font-weight: 400; letter-spacing: 0.03em; line-height: 1.05;
+            padding-right: 0.1em; width: fit-content;
+            background: linear-gradient(180deg, #fff3b0 0%, #ffd23f 28%, #ff8a1f 58%, #e8330c 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 calc(var(--u) * 1.2) rgba(255, 110, 20, .55)) drop-shadow(0 calc(var(--u) * 0.3) calc(var(--u) * 0.4) rgba(120, 20, 0, .7));
+            animation: flicker 2.6s ease-in-out infinite;
+        }
+        @keyframes flicker {
+            0%, 100% { filter: drop-shadow(0 0 calc(var(--u) * 1.2) rgba(255, 110, 20, .55)) drop-shadow(0 calc(var(--u) * 0.3) calc(var(--u) * 0.4) rgba(120, 20, 0, .7)); }
+            45% { filter: drop-shadow(0 0 calc(var(--u) * 1.8) rgba(255, 140, 30, .8)) drop-shadow(0 calc(var(--u) * 0.3) calc(var(--u) * 0.4) rgba(120, 20, 0, .7)); }
+            70% { filter: drop-shadow(0 0 calc(var(--u) * 1) rgba(255, 90, 10, .45)) drop-shadow(0 calc(var(--u) * 0.3) calc(var(--u) * 0.4) rgba(120, 20, 0, .7)); }
+        }
+        .head-left { display: flex; align-items: center; gap: calc(var(--u) * 3); min-width: 0; }
+        .age-badge {
+            flex: none; text-align: center; background: var(--blue); border-radius: calc(var(--u) * 1.6);
+            padding: calc(var(--u) * 0.9) calc(var(--u) * 3); box-shadow: 0 0 calc(var(--u) * 2.4) rgba(37, 99, 235, .55);
+        }
+        .age-badge small { display: block; font-size: calc(var(--u) * 1.5); font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #bfdbfe; }
+        .age-badge b { display: block; font-family: 'Anton', 'Inter', sans-serif; font-weight: 400; font-style: italic; font-size: calc(var(--u) * 8.4); line-height: 1; letter-spacing: 0.02em; color: #fff; }
+        .age-badge b.long { font-size: calc(var(--u) * 4.6); padding: calc(var(--u) * 1.8) 0; }
         .board-sub { font-size: calc(var(--u) * 2.2); color: var(--ink-dim); font-weight: 500; margin-top: calc(var(--u) * 1); }
         .chips { display: flex; gap: calc(var(--u) * 1.4); }
         .chip {
             font-size: calc(var(--u) * 2.6); font-weight: 800; padding: calc(var(--u) * 1) calc(var(--u) * 2.4);
             border-radius: calc(var(--u) * 1.2); background: var(--panel); border: calc(var(--u) * 0.2) solid var(--line);
         }
-        .chip.age { background: var(--blue); border-color: var(--blue); }
-
+        
         .rows { display: grid; grid-template-rows: repeat(8, 1fr); gap: calc(var(--u) * 0.9); min-height: 0; }
         .row {
             position: relative; display: grid; grid-template-columns: calc(var(--u) * 6.5) minmax(0, 1fr) calc(var(--u) * 20);
@@ -134,15 +158,20 @@
                 padding: calc(var(--u) * 2.5 + env(safe-area-inset-top)) calc(var(--u) * 3) calc(var(--u) * 2 + env(safe-area-inset-bottom));
                 gap: calc(var(--u) * 1.6);
             }
-            .brand { gap: calc(var(--u) * 2); }
-            .brand img { height: calc(var(--u) * 5); }
-            .facility { font-size: calc(var(--u) * 2.8); }
-            .facility small { font-size: calc(var(--u) * 1.4); }
-            .sample-pill { font-size: calc(var(--u) * 1.4); padding: calc(var(--u) * 0.6) calc(var(--u) * 1.4); }
+            .top { grid-template-columns: auto 1fr auto; gap: calc(var(--u) * 1.5); }
+            .brand img { height: calc(var(--u) * 3.6); }
+            .wordmark span { font-size: calc(var(--u) * 6.2); }
+            .wordmark small { font-size: calc(var(--u) * 1.6); letter-spacing: 0.4em; }
+            .sample-pill { font-size: calc(var(--u) * 1.2); padding: calc(var(--u) * 0.5) calc(var(--u) * 1.1); }
             .board { gap: calc(var(--u) * 1.6); }
             .board-head { flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1.4); }
-            .board-title { font-size: calc(var(--u) * 5.6); }
-            .board-sub { font-size: calc(var(--u) * 2.3); margin-top: calc(var(--u) * 0.6); }
+            .head-left { gap: calc(var(--u) * 2); width: 100%; }
+            .age-badge { padding: calc(var(--u) * 0.7) calc(var(--u) * 2.2); border-radius: calc(var(--u) * 1.4); }
+            .age-badge small { font-size: calc(var(--u) * 1.2); }
+            .age-badge b { font-size: calc(var(--u) * 6.4); }
+            .age-badge b.long { font-size: calc(var(--u) * 3.4); padding: calc(var(--u) * 1.4) 0; }
+            .board-title { font-size: calc(var(--u) * 5.4); }
+            .board-sub { font-size: calc(var(--u) * 1.9); margin-top: calc(var(--u) * 0.6); }
             .chip { font-size: calc(var(--u) * 2.4); padding: calc(var(--u) * 0.8) calc(var(--u) * 2); }
             .rows { gap: calc(var(--u) * 0.8); }
             .row { grid-template-columns: calc(var(--u) * 4.6) minmax(0, 1fr) auto; gap: calc(var(--u) * 1.6); padding: 0 calc(var(--u) * 2) 0 calc(var(--u) * 1.2); }
@@ -165,10 +194,8 @@
 <body>
     <div class="screen" id="screen">
         <header class="top">
-            <div class="brand">
-                <img src="/images/HeyBLU_logo_dark-bg.svg" alt="HeyBLU">
-                <div class="facility" id="facility"><small>Pitching leaderboard</small><span id="facility-name">Sample Training Facility</span></div>
-            </div>
+            <div class="brand"><img src="/images/HeyBLU_logo_dark-bg.svg" alt="HeyBLU"></div>
+            <div class="wordmark"><span id="facility-name">LaunchPad</span><small>Leader Board</small></div>
             <div class="sample-pill">Sample data</div>
         </header>
 
@@ -216,7 +243,7 @@
             { id: 'all',   label: 'All-Time',   mphShift: 1.2,  pitches: 8 }
         ];
         var METRICS = [
-            { id: 'mph',    title: 'Top Estimated MPH', sub: 'Fastest estimated pitch', unit: 'MPH' },
+            { id: 'mph',    title: 'Velocity Leaders', sub: 'Fastest estimated pitch', unit: 'MPH' },
             { id: 'strike', title: 'Strike Percentage', sub: 'Strikes out of called pitches', unit: '%' }
         ];
 
@@ -296,13 +323,17 @@
 
             var board = el('section', 'board');
             var head = el('div', 'board-head');
+            var left = el('div', 'head-left');
+            var badge = el('div', 'age-badge');
+            badge.appendChild(el('small', '', 'Age group'));
+            badge.appendChild(el('b', s.group.label.length > 3 ? 'long' : '', s.group.label));
             var titleWrap = el('div');
             titleWrap.appendChild(el('div', 'board-title', s.metric.title));
             titleWrap.appendChild(el('div', 'board-sub', s.metric.sub + ' · ' + s.period.label.toLowerCase()));
+            left.appendChild(badge); left.appendChild(titleWrap);
             var chips = el('div', 'chips');
-            chips.appendChild(el('div', 'chip age', s.group.label));
             chips.appendChild(el('div', 'chip', s.period.label));
-            head.appendChild(titleWrap); head.appendChild(chips);
+            head.appendChild(left); head.appendChild(chips);
 
             var rows = el('div', 'rows');
             data.forEach(function (p, i) {
