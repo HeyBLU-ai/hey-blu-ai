@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/(faq|help|pricing|about|support|coaches|how-to|field-guide|field-kit|gear|daily-20|daily20|compare|smart-field|home2|home3|softball|betablu|zone|own|terms|privacy)",
+      "source": "/(faq|help|pricing|about|support|coaches|facilities|how-to|field-guide|field-kit|gear|daily-20|daily20|compare|smart-field|home2|home3|softball|betablu|zone|own|terms|privacy)",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
         { "key": "Pragma", "value": "no-cache" },
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "source": "/(faq|help|pricing|about|support|coaches|how-to|field-guide|field-kit|gear|daily-20|daily20|compare|smart-field|home2|home3|softball|betablu|zone|own|terms|privacy)/(.*)",
+      "source": "/(faq|help|pricing|about|support|coaches|facilities|how-to|field-guide|field-kit|gear|daily-20|daily20|compare|smart-field|home2|home3|softball|betablu|zone|own|terms|privacy)/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
         { "key": "Pragma", "value": "no-cache" },
@@ -198,6 +198,7 @@
     { "src": "support/index.html", "use": "@vercel/static" },
     { "src": "about/index.html", "use": "@vercel/static" },
     { "src": "coaches/index.html", "use": "@vercel/static" },
+    { "src": "facilities/index.html", "use": "@vercel/static" },
     { "src": "field-kit/index.html", "use": "@vercel/static" },
     { "src": "smart-field/index.html", "use": "@vercel/static" },
     { "src": "zone/index.html", "use": "@vercel/static" },
@@ -333,6 +334,8 @@
     { "src": "/coaches", "dest": "/coaches/index.html" },
     { "src": "/coaches/", "dest": "/coaches/index.html" },
     { "src": "/coaches/(.*)", "dest": "/coaches/$1" },
+    { "src": "/facilities", "dest": "/facilities/index.html" },
+    { "src": "/facilities/", "dest": "/facilities/index.html" },
     { "src": "/field-kit", "dest": "/field-kit/index.html" },
     { "src": "/field-kit/", "dest": "/field-kit/index.html" },
     { "src": "/field-kit/(.*)", "dest": "/field-kit/$1" },
