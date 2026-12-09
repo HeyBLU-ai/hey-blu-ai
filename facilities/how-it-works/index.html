@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/images/heyblu-favicon.ico">
+<title>How a facility leaderboard works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE work: plain answers for founders explaining it to a coach, a parent or an investor
+   IDEA a transit map: one orange route (a session) and four lines (the people) that meet it
+   PICTURE the route from phone to TV, then a four-lane chart of who does what
+   COLOUR white ground, HeyBLU blue for people, orange for the session route; navy at night
+   TYPE Inter 800 titles, Inter text
+   LAYOUT title + answer, route figure, lanes figure, Q&A in two columns, then two tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08101f);--ink:light-dark(#0b1630,#e8eefc);--muted:light-dark(#4a5878,#9fb0d0);--card:light-dark(#ffffff,#111c33);--line:light-dark(#c3cfe8,#2c3d61);--band:light-dark(#eaf1ff,#0e1b36);--blue:light-dark(#2563eb,#6d9bff);--acc:light-dark(#e8590c,#ff8a3d);--hi:light-dark(#fff1e8,#3a2212);--rule:light-dark(#e3e9f5,#1d2a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lede{font-size:18px;max-width:64ch;margin:0}
+.asof{font-size:13px;color:var(--muted);margin-top:8px}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.map{background:var(--band);border-block:1px solid var(--line)}
+.scroll{overflow-x:auto}
+figure{margin:0}
+.map svg{display:block;width:100%;height:auto;max-width:1240px;margin:0 auto}
+#route svg{min-width:860px}#lanes svg{min-width:900px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:90ch}
+.bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.bxa{fill:var(--hi);stroke:var(--acc);stroke-width:2.2}
+.bxc{fill:var(--card);stroke:var(--blue);stroke-width:1.3;stroke-dasharray:5 4}
+.t{font:700 14px Inter,system-ui,sans-serif;fill:var(--ink)}
+.s{font:12.5px Inter,system-ui,sans-serif;fill:var(--muted)}
+.who{font:800 14px Inter,system-ui,sans-serif;fill:var(--blue)}
+.col{font:800 13px Inter,system-ui,sans-serif;fill:var(--muted)}
+.tag{font:700 11px Inter,system-ui,sans-serif;fill:var(--blue)}
+.ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+.lna{stroke:var(--acc);stroke-width:3.4;fill:none;stroke-linejoin:round}
+.al{font:600 12px Inter,system-ui,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--band);stroke-width:4px}
+.ala{fill:var(--acc)}
+.mkn{fill:var(--muted)}.mka{fill:var(--acc)}
+.laneA{fill:var(--bg)}.laneB{fill:var(--band)}
+.sep{stroke:var(--line);stroke-width:1}
+.al1{stroke:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.qa{display:grid;gap:22px}
+.qa p:last-child{margin-bottom:0}
+ol,ul{margin:0;padding-left:1.25em}
+li{margin-bottom:8px}
+.check li::marker{content:"✓  ";color:var(--acc);font-weight:800}
+.note{font-size:14px;color:var(--muted)}
+.soon{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);border:1px dashed var(--blue);border-radius:99px;padding:0 8px;margin-left:4px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--line)}
+td code{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);overflow-wrap:anywhere}
+td.y{color:var(--blue);font-weight:700}td.n{color:var(--muted)}
+.tv td:first-child{font-weight:700}
+.sec{border-top:1px solid var(--rule)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);font-weight:600;flex:none;text-align:left}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>How a facility leaderboard works</h1>
+    <p class="lede">A coach or parent records pitching on the BLU app. When the session ends it goes to HeyBLU, which ranks every player's best MPH and strike %. The facility's Leaderboard shows the rankings on phones, and TV Mode plays them on the lobby TV. Families get on the board by scanning the facility's join QR code.</p>
+    <p class="asof">As of December 9, 2026, with LaunchPad as the first facility. Dashed boxes and <span class="soon">Coming</span> tags are decided but not built yet.</p>
+  </div>
+</header>
+
+<section class="map band" id="route" aria-label="A session, start to finish">
+  <div class="wrap"><h2>A session, start to finish</h2></div>
+  <div class="scroll">
+  <figure>
+  <svg viewBox="0 0 1200 330" role="img" aria-label="A pitcher throws, the BLU app on a coach's or parent's phone records it and uploads it when the session ends. HeyBLU tags it for the facility if that phone's account is on the facility, and ranks best MPH and strike percent. The results appear on the Leaderboard on phones, on TV Mode in the lobby within about three minutes, and in My sessions.">
+    <defs>
+      <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mka"/></marker>
+    </defs>
+    <rect x="20" y="70" width="190" height="110" rx="12" class="bx"/>
+    <text x="36" y="98" class="t">Pitcher throws</text>
+    <text x="36" y="120" class="s">in a cage or bullpen</text>
+    <text x="36" y="140" class="s">at the facility</text>
+
+    <rect x="270" y="60" width="230" height="130" rx="12" class="bxa"/>
+    <text x="286" y="88" class="t">BLU app</text>
+    <text x="286" y="110" class="s">on the coach's or a</text>
+    <text x="286" y="127" class="s">parent's iPhone</text>
+    <text x="286" y="149" class="s">records every pitch,</text>
+    <text x="286" y="166" class="s">speed and location</text>
+
+    <rect x="560" y="40" width="270" height="170" rx="12" class="bxa"/>
+    <text x="576" y="68" class="t">HeyBLU</text>
+    <text x="576" y="90" class="s">keeps the session safe</text>
+    <text x="576" y="111" class="s">tags it for LaunchPad if the</text>
+    <text x="576" y="128" class="s">phone's account is on LaunchPad</text>
+    <text x="576" y="150" class="s">ranks best MPH and strike %</text>
+    <text x="576" y="171" class="s">(5+ pitches in a session)</text>
+    <text x="576" y="192" class="s">names shown as “Sam R.”</text>
+
+    <path d="M210 125H266" class="lna" marker-end="url(#b)"/>
+    <path d="M500 125H556" class="lna" marker-end="url(#b)"/>
+    <text x="528" y="113" text-anchor="middle" class="al ala">uploads</text>
+
+    <path d="M830 125H880M880 64V246M880 64H926M880 246H926" class="ln"/>
+    <path d="M830 125H880V155H924" class="lna" marker-end="url(#b)"/>
+    <rect x="930" y="40" width="250" height="50" rx="10" class="bx"/>
+    <text x="946" y="61" class="t">Leaderboard</text>
+    <text x="946" y="79" class="s">on any phone, tap to browse</text>
+    <rect x="930" y="130" width="250" height="50" rx="10" class="bxa"/>
+    <text x="946" y="151" class="t">TV Mode</text>
+    <text x="946" y="169" class="s">lobby TV · updates within 3 min</text>
+    <rect x="930" y="220" width="250" height="50" rx="10" class="bx"/>
+    <text x="946" y="241" class="t">My sessions</text>
+    <text x="946" y="259" class="s">every pitch, heatmap, 30-day trend</text>
+
+    <text x="270" y="232" class="s">Phone must be signed in with Apple and have said Yes to backup, once.</text>
+    <text x="270" y="252" class="s">The player's first and last name are typed in the app.</text>
+  </svg>
+  <figcaption>The orange route is one session. Nobody presses “upload”: it goes on its own when the session ends. Players' sessions stay private to them and the facility's coaches; only the rankings are shown.</figcaption>
+  </figure>
+  </div>
+</section>
+
+<section class="map band" id="lanes" aria-label="Who does what">
+  <div class="wrap"><h2>Who does what</h2></div>
+  <div class="scroll">
+  <figure>
+  <svg viewBox="0 0 1200 640" role="img" aria-label="Four lanes. Player and parent: scan the join QR code, sign in with Apple and join, record or be recorded, then see the Leaderboard and their own sessions. Coach: signs in with Apple and is added as staff, records players on his phone, sees every facility session and the TV and Join page. Facility: created by HeyBLU, coming a Facility Manager who approves coaches and owns logo, sharing and links. HeyBLU: sets up facilities and supports every one.">
+    <rect x="0" y="0" width="1200" height="40" class="laneA"/>
+    <text x="200" y="26" class="col">GET ON THE BOARD</text>
+    <text x="560" y="26" class="col">RUN A SESSION</text>
+    <text x="900" y="26" class="col">SEE THE RESULTS</text>
+
+    <rect x="0" y="40" width="1200" height="150" class="laneB"/>
+    <rect x="0" y="190" width="1200" height="150" class="laneA"/>
+    <rect x="0" y="340" width="1200" height="150" class="laneB"/>
+    <rect x="0" y="490" width="1200" height="150" class="laneA"/>
+    <line x1="0" y1="190" x2="1200" y2="190" class="sep"/>
+    <line x1="0" y1="340" x2="1200" y2="340" class="sep"/>
+    <line x1="0" y1="490" x2="1200" y2="490" class="sep"/>
+
+    <text x="20" y="74" class="who">Player and</text><text x="20" y="92" class="who">parent</text>
+    <text x="20" y="224" class="who">Coach</text><text x="20" y="242" class="s">facility staff</text>
+    <text x="20" y="374" class="who">Facility</text><text x="20" y="392" class="s">LaunchPad</text>
+    <text x="20" y="524" class="who">HeyBLU</text><text x="20" y="542" class="s">the company</text>
+
+    <!-- player -->
+    <rect x="190" y="58" width="320" height="114" rx="10" class="bx"/>
+    <text x="206" y="82" class="t">Scan the join QR code</text>
+    <text x="206" y="103" class="s">at the front desk, or open a join link</text>
+    <text x="206" y="124" class="s">Sign in with Apple, tap Join</text>
+    <text x="206" y="145" class="s">first name, last initial</text>
+    <text x="206" y="162" class="s">on the board</text>
+    <rect x="550" y="58" width="300" height="114" rx="10" class="bx"/>
+    <text x="566" y="82" class="t">Gets recorded</text>
+    <text x="566" y="103" class="s">by the coach in a lesson, or</text>
+    <text x="566" y="120" class="s">by a parent on their own phone</text>
+    <text x="566" y="141" class="s">a parent's sessions count once</text>
+    <text x="566" y="158" class="s">they have joined</text>
+    <rect x="890" y="58" width="290" height="114" rx="10" class="bx"/>
+    <text x="906" y="82" class="t">Leaderboard on their phone</text>
+    <text x="906" y="103" class="s">their own sessions, private</text>
+    <text x="906" y="124" class="s">their name on the lobby TV</text>
+    <text x="906" y="148" class="tag">COMING · share the Leaderboard</text>
+    <text x="906" y="164" class="tag">with friends, no login</text>
+
+    <!-- coach -->
+    <rect x="190" y="208" width="320" height="114" rx="10" class="bx"/>
+    <text x="206" y="232" class="t">Signs in with Apple</text>
+    <text x="206" y="253" class="s">today: HeyBLU adds them as staff</text>
+    <text x="206" y="277" class="tag">COMING · taps “Request staff access”,</text>
+    <text x="206" y="293" class="tag">Facility Manager approves by email</text>
+    <rect x="550" y="208" width="300" height="114" rx="10" class="bxa"/>
+    <text x="566" y="232" class="t">Records students</text>
+    <text x="566" y="253" class="s">on the BLU app, picks each</text>
+    <text x="566" y="270" class="s">player from the roster</text>
+    <text x="566" y="291" class="s">every session counts for</text>
+    <text x="566" y="308" class="s">the facility automatically</text>
+    <rect x="890" y="208" width="290" height="114" rx="10" class="bx"/>
+    <text x="906" y="232" class="t">Every facility session</text>
+    <text x="906" y="253" class="s">plus the TV &amp; Join page:</text>
+    <text x="906" y="274" class="s">TV Mode link, join QR code</text>
+    <text x="906" y="295" class="s">to show parents or print</text>
+
+    <!-- facility -->
+    <rect x="190" y="358" width="320" height="114" rx="10" class="bx"/>
+    <text x="206" y="382" class="t">Facility is created</text>
+    <text x="206" y="403" class="s">today: by HeyBLU, by hand</text>
+    <text x="206" y="427" class="tag">COMING · signs up and pays online;</text>
+    <text x="206" y="443" class="tag">that person is the Facility Manager</text>
+    <rect x="550" y="358" width="300" height="114" rx="10" class="bx"/>
+    <text x="566" y="382" class="t">TV Mode on the lobby TV</text>
+    <text x="566" y="403" class="s">open the TV Mode link once in</text>
+    <text x="566" y="420" class="s">the TV's browser; it runs itself</text>
+    <text x="566" y="444" class="tag">COMING · pair the TV with a</text>
+    <text x="566" y="460" class="tag">6-letter code, nothing to type</text>
+    <rect x="890" y="358" width="290" height="114" rx="10" class="bxc"/>
+    <text x="906" y="382" class="t">Facility Manager</text>
+    <text x="906" y="403" class="s">approves coaches</text>
+    <text x="906" y="420" class="s">logo on Leaderboard and TV</text>
+    <text x="906" y="437" class="s">turns public sharing on or off</text>
+    <text x="906" y="460" class="tag">COMING · HeyBLU covers it for now</text>
+
+    <!-- heyblu -->
+    <rect x="190" y="508" width="320" height="114" rx="10" class="bx"/>
+    <text x="206" y="532" class="t">Set up facilities</text>
+    <text x="206" y="553" class="s">create the facility, name its</text>
+    <text x="206" y="570" class="s">manager, add first coach</text>
+    <text x="206" y="591" class="s">set up the TV and join QR code</text>
+    <rect x="550" y="508" width="300" height="114" rx="10" class="bx"/>
+    <text x="566" y="532" class="t">The BLU app</text>
+    <text x="566" y="553" class="s">pitch tracking on iPhone</text>
+    <text x="566" y="574" class="s">updates and support</text>
+    <text x="566" y="591" class="s">for every coach and family</text>
+    <rect x="890" y="508" width="290" height="114" rx="10" class="bx"/>
+    <text x="906" y="532" class="t">Every facility</text>
+    <text x="906" y="553" class="s">helps each facility's staff</text>
+    <text x="906" y="574" class="s">keeps every board running</text>
+    
+  </svg>
+  <figcaption>Each row is a person. Read left to right: how they get on, what they do in a session, what they see. The coach's session (orange) is the one that feeds the facility board every day.</figcaption>
+  </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid">
+    <div class="qa">
+      <div>
+        <h2>Short answers</h2>
+        <h3>Who gets a leaderboard, and how?</h3>
+        <p>Every facility that signs up with HeyBLU. It gets its own Leaderboard at <b>app.heyblu.ai/</b><i>facility-name</i>, TV Mode for its lobby, and a join QR code for families. Today HeyBLU sets a facility up by hand. Online signup and payment come later.</p>
+      </div>
+      <div>
+        <h3>What about the parents?</h3>
+        <p>A parent scans the join QR code at the front desk, signs in with Apple and taps Join. That one visit is their login and their child's place on the board. After that they just go to app.heyblu.ai. Their child shows as first name and last initial. Only they and the facility's coaches see the child's sessions.</p>
+      </div>
+      <div>
+        <h3>What about the pitching coach?</h3>
+        <p>The coach records students on the BLU app during lessons. Every session they upload counts for the facility on its own. Coaches see every facility session and get the TV &amp; Join page. A coach can't make themselves staff: HeyBLU adds them today, and the Facility Manager will approve them by email.</p>
+      </div>
+      <div>
+        <h3>Who is “staff”, who is the “Facility Manager”?</h3>
+        <p>Staff are the facility's coaches. The Facility Manager is the one person who runs the facility's HeyBLU setup: approving coaches, the logo, public sharing. HeyBLU backs up every facility.</p>
+      </div>
+    </div>
+    <div class="qa">
+      <div>
+        <h2>Will a session show on the board?</h2>
+        <ul class="check">
+          <li>It was recorded on the BLU app, on a phone signed in with Apple (Welcome screen gear, then Cloud Leaderboard).</li>
+          <li>That phone said Yes to backup, once.</li>
+          <li>The phone's account is on the facility: a coach, or a family that joined.</li>
+          <li>The player's first and last name are typed in the app.</li>
+          <li>The player threw at least 5 pitches in the session.</li>
+        </ul>
+        <p class="note">When two players share a short name, the board adds Bats/Throws (“B/T L/R”) or a number, never the last name.</p>
+      </div>
+      <div>
+        <h3>What happens to the data?</h3>
+        <p>Sessions are private to the person who recorded them and the facility's coaches. Boards show only names and best numbers. TV Mode needs no login, so anyone who can see the lobby TV, or has its link, sees what's on it. If a link gets around, staff tap Reset and the old one stops working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec">
+  <div class="wrap">
+    <h2>Who sees what</h2>
+    <div class="scroll">
+    <table class="stack tv">
+      <thead><tr><th>Who</th><th>Their own sessions</th><th>Every facility session</th><th>The Leaderboard</th><th>TV &amp; Join page</th><th>Their sessions count</th></tr></thead>
+      <tbody>
+        <tr><td>Player or parent, joined</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr>
+        <tr><td>Coach (staff)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><td>Facility Manager <span class="soon">Coming</span></td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes, plus approvals</td><td class="y">Yes</td></tr>
+        <tr><td>HeyBLU support</td><td class="y">Yes</td><td class="y">Every facility</td><td class="y">Every facility</td><td class="y">Yes</td><td class="n">—</td></tr>
+        <tr><td>Lobby TV (TV Mode)</td><td class="n">No</td><td class="n">No</td><td class="y">Yes, short names</td><td class="n">No</td><td class="n">—</td></tr>
+        <tr><td>Anyone else</td><td class="n">No</td><td class="n">No</td><td class="n">No, until public sharing</td><td class="n">No</td><td class="n">—</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band sec">
+  <div class="wrap">
+    <h2>The addresses</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Address</th><th>What it is</th><th>Who</th></tr></thead>
+      <tbody>
+        <tr><td><code>app.heyblu.ai</code></td><td>Home: goes to My sessions, with a tab for your facility</td><td>Anyone signed in</td></tr>
+        <tr><td><code>app.heyblu.ai/launchpad</code></td><td>The LaunchPad Leaderboard: tap Velocity or Strike %, this week, month or all-time</td><td>Joined families, staff</td></tr>
+        <tr><td><code>app.heyblu.ai/launchpad/settings</code></td><td>TV &amp; Join: the TV Mode link and the join QR code</td><td>Staff</td></tr>
+        <tr><td><code>app.heyblu.ai/launchpad/tv/…</code></td><td>TV Mode: the Leaderboard full screen, rotating every 10 seconds</td><td>No login, secret link</td></tr>
+        <tr><td><code>app.heyblu.ai/launchpad/join/…</code></td><td>Join LaunchPad (what the QR code opens)</td><td>Families, Apple sign-in</td></tr>
+        <tr><td><code>www.heyblu.ai/display</code></td><td>TV demo for prospects, sample data only</td><td>Anyone</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">The TV Mode and join links carry secret codes, so they're never written in documents. Staff copy them from the TV &amp; Join page.</p>
+  </div>
+</section>
+</body>
+</html>
