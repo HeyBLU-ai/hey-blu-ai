@@ -245,7 +245,7 @@
         var facility = (params.get('facility') || '').trim().slice(0, 40);
         if (facility) document.getElementById('facility-name').textContent = facility;
 
-        // The secret code is the last path segment: /display/<code>. In this mock any code shows sample data.
+        // The secret code is the last path segment: /tv-demo/<code>. In this mock any code shows sample data.
         var parts = location.pathname.split('/').filter(Boolean);
         var code = parts.length > 1 ? parts[parts.length - 1] : 'demo';
         void code; // real version: fetch('/api/display/' + code) and refresh every few minutes
