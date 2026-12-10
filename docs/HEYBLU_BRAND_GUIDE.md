@@ -97,6 +97,7 @@ Messaging spans **baseball and fast-pitch softball** youth. Keep copy inclusive 
 - **iPhone / iOS only.**
 - **Outdoor daylight first.** Dusk can work occasionally; do **not** market for indoor cages or poorly lit night games. Do not invent a hard “8:00 AM–8:00 PM” clock rule — say outdoor daylight.
 - **Estimated MPH** — never radar-gun equivalent.
+- **Facility and indoor marketing (Rob, 2026-12-09):** say **MPH** or **top MPH**, never "estimated MPH". We don't apologize for MPH. Still never claim radar-gun equivalence.
 - **Follow Game** is live second-device viewing when a subscriber shares — **not** a second subscription.
 - **Practice / scrimmage first** for game-day framing (warmups, practices, informal scrimmages). Do **not** imply set-and-forget ABS for competitive league games. Never lead with “not for live games” on conversion pages — see `HEYBLU_BEST_PRACTICES.md` § Live games.
 - **Setup belongs in Help / Field Guide.** Ads sell the outcome. Camera-to-plate ~10–15 ft, mound side/angle, and zone placement stay in documentation.
