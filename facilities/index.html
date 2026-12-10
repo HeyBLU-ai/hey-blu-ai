@@ -3,33 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Make every bullpen count. Your players' top MPH and strike %, ranked automatically on every family's phone and your lobby TV. Tracked on iPhone.">
+    <meta name="description" content="Pack the house with the HeyBLU Leaderboard. New and repeat pitching tunnel bookings, tracked on any iPhone and shown on your lobby TV.">
     <meta name="robots" content="noindex, follow">
     <title>For Facilities — HeyBLU</title>
     <link rel="canonical" href="https://heyblu.ai/facilities">
     <meta property="og:url" content="https://heyblu.ai/facilities">
     <meta property="og:title" content="HeyBLU for Training Facilities">
-    <meta property="og:description" content="Make every bullpen count.">
+    <meta property="og:description" content="Pack the house with the HeyBLU Leaderboard.">
     <link rel="icon" href="/images/heyblu-favicon.ico">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; }
-        /* Session route: four steps joined by arrows, stacked on phones */
-        .flow-step { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1.25rem 1.25rem 1.25rem 3.5rem; }
-        .flow-step h3 { font-weight: 800; font-size: 1.05rem; margin: 0 0 0.25rem; }
-        .flow-step p { color: #4b5563; font-size: 0.95rem; margin: 0; }
-        .flow-step .num { position: absolute; left: 1rem; top: 1.2rem; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: #ea580c; color: #fff; font-weight: 800; font-size: 0.9rem; display: grid; place-items: center; }
-        @media (min-width: 768px) {
-            .flow-step { margin-right: 1.75rem; padding: 3.5rem 1.25rem 1.25rem; }
-            .flow-step .num { left: 1.25rem; top: 1.25rem; }
-            .flow-step:not(.last)::after { content: ""; position: absolute; right: -1.5rem; top: 50%; width: 1.25rem; height: 3px; background: #ea580c; }
-            .flow-step:not(.last)::before { content: ""; position: absolute; right: -1.6rem; top: calc(50% - 5px); border: 6.5px solid transparent; border-left-color: #ea580c; border-right: 0; }
-            .flow-step.last { margin-right: 0; border-color: #ea580c; }
-        }
-        .lane, .get { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; color: #374151; }
-        .lane li, .get li { padding-left: 1.4rem; position: relative; }
-        .lane li::before, .get li::before { content: ""; position: absolute; left: 0; top: 0.55rem; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: #2563eb; }
     </style>
     <script src="/posthog-init.js"></script>
     <script src="/utm-capture.js"></script>
@@ -70,118 +55,144 @@
         <section class="bg-slate-950 text-white">
             <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
                 <div>
-                    <p class="text-sm font-semibold text-blue-400 uppercase tracking-wide mb-3">For training facilities</p>
-                    <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-5">Make every bullpen count.</h1>
-                    <p class="text-lg text-slate-300 mb-8 leading-relaxed">Your players' top MPH and strike %, ranked automatically on every family's phone and your lobby TV. Tracked on iPhone.</p>
+                    <p class="text-sm font-bold text-blue-400 uppercase tracking-wider mb-3">For Baseball & Softball Facilities</p>
+                    <h1 class="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-5">Pack the house with the HeyBLU Leaderboard.</h1>
+                    <p class="text-xl md:text-2xl font-bold text-slate-100 mb-4">New and repeat pitching tunnel bookings.</p>
+                    <ul class="space-y-2 mb-8 text-lg text-slate-300">
+                        <li class="flex gap-3"><span class="text-orange-500 font-extrabold">✓</span>Tryout &amp; showcase rankings</li>
+                        <li class="flex gap-3"><span class="text-orange-500 font-extrabold">✓</span>6-week velo packages</li>
+                        <li class="flex gap-3"><span class="text-orange-500 font-extrabold">✓</span>Power Hour event nights</li>
+                    </ul>
                     <div class="flex flex-wrap gap-3">
-                        <a href="/display" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition">See the TV demo</a>
-                        <a href="mailto:info@heyblu.ai?subject=HeyBLU%20for%20our%20facility" class="border border-slate-600 hover:border-slate-400 text-white font-bold py-3 px-6 rounded-lg transition">Talk to us</a>
+                        <a href="mailto:info@heyblu.ai?subject=HeyBLU%20for%20our%20facility" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-7 rounded-lg transition">Talk to us</a>
+                        <a href="/display" class="border border-slate-600 hover:border-slate-400 text-white font-bold py-3.5 px-7 rounded-lg transition">See the TV demo</a>
                     </div>
-                    <p class="text-sm text-slate-500 mt-3">info@heyblu.ai</p>
+                    <p class="text-sm text-slate-400 mt-4">Any iPhone. Any lobby TV.</p>
                 </div>
-                <!-- TV picture -->
+
+                <!-- Lobby TV Mockup -->
                 <figure class="m-0" aria-label="A lobby TV showing a facility leaderboard">
                     <div class="rounded-2xl bg-slate-800 p-3 shadow-2xl">
                         <div class="rounded-lg bg-[#020617] border border-slate-700 p-4 md:p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600/20 text-blue-400 border border-blue-500/30">HeyBLU Certified</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">12U • THIS MONTH</span>
+                            </div>
                             <div class="text-center mb-3">
                                 <p class="font-extrabold text-xl md:text-2xl tracking-tight">Your <span class="text-blue-500">Facility</span></p>
-                                <p class="text-[10px] md:text-xs tracking-[0.4em] text-slate-400 font-bold">LEADER BOARD</p>
+                                <p class="text-[10px] md:text-xs tracking-[0.4em] text-slate-400 font-bold">LEADERBOARD</p>
                             </div>
                             <p class="italic font-black text-lg md:text-xl mb-2 bg-gradient-to-b from-yellow-200 via-orange-400 to-red-600 bg-clip-text text-transparent">VELOCITY LEADERS</p>
                             <ol class="space-y-1.5" id="tvrows"></ol>
                         </div>
                     </div>
                     <div class="mx-auto w-24 h-3 bg-slate-700 rounded-b-lg"></div>
-                    <figcaption class="text-xs text-slate-500 text-center mt-3">Sample names and numbers.</figcaption>
+                    <figcaption class="text-xs text-slate-500 text-center mt-3">Live lobby display. Sample names and numbers.</figcaption>
                 </figure>
             </div>
         </section>
 
-        <!-- Route -->
-        <section class="max-w-6xl mx-auto px-4 py-14">
-            <h2 class="text-2xl md:text-3xl font-extrabold mb-2">From pitch to leaderboard, automatically.</h2>
-            <p class="text-gray-600 mb-8 max-w-2xl">Every session is ranked within minutes.</p>
-            <ol class="grid gap-3 md:grid-cols-4 md:gap-0 list-none p-0 m-0">
-                <li class="flow-step"><span class="num">1</span><h3>A player throws</h3><p>Their coach tracks the session on iPhone.</p></li>
-                <li class="flow-step"><span class="num">2</span><h3>HeyBLU ranks it</h3><p>Top MPH and strike %, by week, month and all-time.</p></li>
-                <li class="flow-step"><span class="num">3</span><h3>Families check in</h3><p>The leaderboard is on their phone, anytime.</p></li>
-                <li class="flow-step last"><span class="num">4</span><h3>Your lobby TV plays it</h3><p>TV Mode cycles every board, all day.</p></li>
-            </ol>
+        <!-- Business Outcomes -->
+        <section class="max-w-6xl mx-auto px-4 py-16">
+            <div class="max-w-2xl mb-10">
+                <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight">Every pitch tracked. Every session sells the next one.</h2>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2">
+                <div class="bg-white rounded-xl border border-gray-200 p-7 shadow-sm">
+                    <p class="text-blue-600 font-bold text-xs uppercase tracking-wider mb-2">Tunnel rentals</p>
+                    <h3 class="text-xl font-extrabold mb-2">A 20-pitch bullpen becomes a number to beat</h3>
+                    <p class="text-gray-600 leading-relaxed">Best MPH and Strike % post to your board the moment the session ends. The next booking is already on their mind.</p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 p-7 shadow-sm">
+                    <p class="text-blue-600 font-bold text-xs uppercase tracking-wider mb-2">Lessons &amp; packages</p>
+                    <h3 class="text-xl font-extrabold mb-2">Progress parents can see</h3>
+                    <p class="text-gray-600 leading-relaxed">Coaches track lessons on an iPhone. Every student gets a pitch heatmap and a 30-day trend. Parents get real data.</p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 p-7 shadow-sm">
+                    <p class="text-blue-600 font-bold text-xs uppercase tracking-wider mb-2">Leagues &amp; travel orgs</p>
+                    <h3 class="text-xl font-extrabold mb-2">Host the tryout board</h3>
+                    <p class="text-gray-600 leading-relaxed">Run pre-tryout and showcase nights on your board, on your lobby TV. The rankings carry your facility's name.</p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 p-7 shadow-sm">
+                    <p class="text-blue-600 font-bold text-xs uppercase tracking-wider mb-2">Built-in marketing</p>
+                    <h3 class="text-xl font-extrabold mb-2">Your name in every group chat</h3>
+                    <p class="text-gray-600 leading-relaxed">Make your board public and families share the link. No app or login needed to see it.</p>
+                </div>
+            </div>
         </section>
 
-        <!-- Lanes -->
-        <section class="bg-white border-y border-gray-200">
-            <div class="max-w-6xl mx-auto px-4 py-14">
-                <h2 class="text-2xl md:text-3xl font-extrabold mb-8">Built for everyone at your facility</h2>
-                <div class="grid gap-5 md:grid-cols-3">
-                    <div class="rounded-xl border border-gray-200 p-6">
-                        <p class="text-blue-600 font-bold text-xs uppercase tracking-wider mb-2">Coaches</p>
-                        <h3 class="text-lg font-black mb-3">Coach. HeyBLU does the rest.</h3>
-                        <ul class="lane">
-                            <li>Track lessons on iPhone.</li>
-                            <li>Every session counts automatically.</li>
-                            <li>See every player's heatmaps and 30-day trends.</li>
-                        </ul>
+        <!-- The Bigger Play: Rankings -->
+        <section class="bg-slate-900 text-white py-16">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="max-w-2xl mb-10">
+                    <p class="text-blue-400 font-bold text-xs uppercase tracking-wider mb-2">Coming next</p>
+                    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">More boards. More reasons to come back.</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-5">
+                        <h3 class="font-bold text-lg mb-1">Age, league &amp; organization boards</h3>
+                        <p class="text-sm text-slate-300">Data sorted and shared by age, league, organization and more.</p>
                     </div>
-                    <div class="rounded-xl border border-gray-200 p-6">
-                        <p class="text-blue-600 font-bold text-xs uppercase tracking-wider mb-2">Families</p>
-                        <h3 class="text-lg font-black mb-3">Scan, join and see where they rank.</h3>
-                        <ul class="lane">
-                            <li>Scan the join QR code at the front desk.</li>
-                            <li>Players show as first name and last initial.</li>
-                            <li>Check the rankings anytime on their phone.</li>
-                        </ul>
+                    <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-5">
+                        <h3 class="font-bold text-lg mb-1">Regional rankings</h3>
+                        <p class="text-sm text-slate-300">Your top arms against the county and beyond.</p>
                     </div>
-                    <div class="rounded-xl border border-gray-200 p-6">
-                        <p class="text-blue-600 font-bold text-xs uppercase tracking-wider mb-2">Front desk</p>
-                        <h3 class="text-lg font-black mb-3">Two buttons.</h3>
-                        <ul class="lane">
-                            <li><b>TV Mode:</b> open it once on the lobby TV and it runs all day.</li>
-                            <li><b>Join QR Code:</b> show it to a parent or print it.</li>
-                        </ul>
+                    <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-5">
+                        <h3 class="font-bold text-lg mb-1">HeyBLU Certified Facility</h3>
+                        <p class="text-sm text-slate-300">Verified numbers, with your facility's name on them.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- What you get -->
-        <section class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10">
-            <div>
-                <h2 class="text-2xl md:text-3xl font-extrabold mb-5">What your facility gets</h2>
-                <ul class="get">
-                    <li><b>A leaderboard with your facility's name</b>, hosted by HeyBLU.</li>
-                    <li><b>Velocity and Strike %</b> boards for this week, this month and all-time.</li>
-                    <li><b>TV Mode</b> for any TV with a web browser.</li>
-                    <li><b>A join QR code</b> and a staff page your coaches run.</li>
-                    <li><b>A public link</b> families can share with friends.</li>
-                </ul>
-            </div>
-            <div>
-                <h2 class="text-2xl md:text-3xl font-extrabold mb-5">Built for kids' privacy</h2>
-                <ul class="get">
-                    <li>Boards show <b>first name and last initial</b> only.</li>
-                    <li>Sessions stay <b>private to the family</b> and your coaches.</li>
-                    <li>Coaches get <b>staff access</b> only when you approve.</li>
-                </ul>
+        <!-- Zero-Friction Operations -->
+        <section class="bg-white border-b border-gray-200 py-16">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="max-w-2xl mb-10">
+                    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">No expensive hardware.</h2>
+                    <p class="text-gray-600">An iPhone and your existing monitors and systems.</p>
+                </div>
+
+                <div class="grid gap-8 md:grid-cols-3">
+                    <div>
+                        <div class="w-9 h-9 rounded-full bg-orange-600 text-white font-extrabold flex items-center justify-center mb-4">1</div>
+                        <h3 class="text-lg font-extrabold mb-2">Track on an iPhone</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Coaches or parents track sessions in the BLU app.</p>
+                    </div>
+                    <div>
+                        <div class="w-9 h-9 rounded-full bg-orange-600 text-white font-extrabold flex items-center justify-center mb-4">2</div>
+                        <h3 class="text-lg font-extrabold mb-2">The board updates itself</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Parents, coaches or facilities opt in their iPhone and your Leaderboard instantly updates. Open TV Mode once; it runs all day.</p>
+                    </div>
+                    <div>
+                        <div class="w-9 h-9 rounded-full bg-orange-600 text-white font-extrabold flex items-center justify-center mb-4">3</div>
+                        <h3 class="text-lg font-extrabold mb-2">Kid-safe by default</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">First name, last initial on the board. Sessions stay private to the family and your coaches.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- CTA -->
         <section class="bg-blue-600 text-white">
-            <div class="max-w-6xl mx-auto px-4 py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="max-w-6xl mx-auto px-4 py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div>
-                    <h2 class="text-2xl md:text-3xl font-extrabold mb-1">Put your players on the board.</h2>
-                    <p class="text-blue-100">Joining by invitation. Tell us about your facility.</p>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Put your facility on the board.</h2>
+                    <p class="text-blue-100 text-lg">Now onboarding partner facilities. Your lobby TV can be live this week.</p>
                 </div>
                 <div class="flex flex-wrap gap-3">
-                    <a href="mailto:info@heyblu.ai?subject=HeyBLU%20for%20our%20facility" class="bg-white text-blue-700 font-bold py-3 px-6 rounded-lg hover:bg-blue-50 transition">Talk to us</a>
-                    <a href="/display" class="border border-blue-300 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition">See the TV demo</a>
+                    <a href="mailto:info@heyblu.ai?subject=HeyBLU%20for%20our%20facility" class="bg-white text-blue-700 font-bold py-3.5 px-7 rounded-lg hover:bg-blue-50 transition">Talk to us</a>
+                    <a href="/display" class="border border-blue-300 text-white font-bold py-3.5 px-7 rounded-lg hover:bg-blue-700 transition">See the TV demo</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="bg-gray-800 text-white py-12 px-4 mt-10">
+    <footer class="bg-gray-800 text-white py-12 px-4">
         <div class="max-w-6xl mx-auto">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
                 <div class="sm:col-span-2 lg:col-span-2">
