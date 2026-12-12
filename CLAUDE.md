@@ -27,3 +27,13 @@ Full map, how the pieces connect, and how context moves between Mac, Windows and
 - Run build and terminal commands yourself.
 - Clear commit messages. Never push without asking.
 - Record decisions and progress in the relevant SOW before ending, so a session on another machine or the phone can pick up.
+
+## Strike-zone accuracy: judge it like an umpire
+
+Baseball people judge an umpire's zone, not an average. Never report a mean or median miss ("within 1.6 inches") as accuracy: plus and minus misses cancel, and a few bad misses hide behind many good ones. Per setup (the pitches between two calibrations), report three things:
+
+1. **Steady offset**, in words: "reads 3 inches high, 5 inches left". One calibration or a zone adjustment fixes it.
+2. **Consistency**: the % of pitches within ±2" of that offset.
+3. **The real misses**: how many, and the worst, as in "2 of 10 off by up to 10 inches".
+
+Report "as used" first. Write `"` or "inches", never "in". Full rule: `heyblu-hq` → `docs/claude/STRIKE_ZONE_ACCURACY_RULE.md`.
