@@ -23,7 +23,7 @@ Full map, how the pieces connect, and how context moves between Mac, Windows and
 
 - Rob is CEO and founder, the only developer, and owner of every account and repo.
 - Answer first, brief, plain language.
-- One change per test cycle. Stop with "Ready to test" when Rob should test.
+- Test cycles sized by risk: bundle related and low-risk changes; isolate risky areas (vision math, camera/AR, sync, save path, payments). Stop with "Ready to test" when Rob should test.
 - Run build and terminal commands yourself.
 - Clear commit messages. Never push without asking.
 - Record decisions and progress in the relevant SOW before ending, so a session on another machine or the phone can pick up.
