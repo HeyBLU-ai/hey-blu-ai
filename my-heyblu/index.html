@@ -4,55 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Get My HeyBLU</title>
+<title>My HeyBLU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--ink:light-dark(#0b1220,#eef2fa);--soft:light-dark(#5a6478,#a7b1c6);--blu:#0a5cff;--band:light-dark(#0a5cff,#0b3ea8);--card:light-dark(#f3f6fc,#141d30);--line:light-dark(#dfe5f1,#25304a)}
+:root{color-scheme:light dark;--blu:#1a6dff;--blu2:#4f9bff;--bg:light-dark(#f3f5f9,#080d1a);--ink:light-dark(#0b1220,#eef2fa);--soft:light-dark(#566079,#9aa6bf);--card:light-dark(#fff,#111a2e);--line:light-dark(#e2e7f0,#212c45);--shadow:light-dark(0 1px 2px rgba(15,25,50,.06),0 0 0 transparent)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,-apple-system,sans-serif}
-.band{padding:clamp(28px,5vw,56px) max(5vw,18px)}
-.wrap{max-width:1240px;margin:0 auto}
-header.band{background:var(--band);color:#fff}
-header .kick{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px;opacity:.8;margin:0 0 8px}
-header h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
-header p{margin:0;max-width:52ch;font-size:19px;color:#e3ecff}
-h2{font-size:clamp(26px,3.5vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
-.lead{margin:0 0 24px;color:var(--soft)}
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+b{font-weight:700}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:
+ radial-gradient(900px 500px at 85% 10%,rgba(40,120,255,.55),transparent 60%),
+ radial-gradient(700px 400px at 0% 100%,rgba(20,70,200,.45),transparent 60%),
+ linear-gradient(160deg,#06122e 0%,#0a1f4d 55%,#06122e 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:clamp(40px,7vw,88px);padding-bottom:clamp(40px,6vw,72px)}
+.name{font-weight:900;font-size:clamp(52px,9vw,104px);line-height:.95;letter-spacing:-.035em;margin:0}
+.name span{color:var(--blu2)}
+.tag{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.2;margin:18px 0 22px;color:#dbe6ff;text-wrap:balance}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.perks li{font-size:15px;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#eaf1ff}
+.free{background:#22c55e!important;border-color:#22c55e!important;color:#05220f!important;font-weight:800!important}
+.shots{position:relative;height:clamp(300px,40vw,470px)}
+.shots img{position:absolute;width:clamp(150px,19vw,230px);border-radius:24px;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.shots img:first-child{left:6%;top:6%;transform:rotate(-5deg)}
+.shots img:last-child{right:6%;top:0;transform:rotate(4deg)}
+
+/* steps picker */
+.how{padding:clamp(36px,5vw,56px) 0 0}
+.how h2{margin:0 0 18px;font-size:clamp(26px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.picker{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.picker .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{font:inherit;text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.pick .n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:900;font-size:19px;background:var(--line);color:var(--soft)}
+.pick .t{display:block;font-weight:800;font-size:clamp(16px,2.2vw,19px);line-height:1.2}
+.pick .s{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.pick[aria-selected=true]{border-color:var(--blu);box-shadow:0 0 0 4px color-mix(in srgb,var(--blu) 18%,transparent)}
+.pick[aria-selected=true] .n{background:var(--blu);color:#fff}
+.hint{color:var(--soft);margin:14px 0 20px;font-size:16px}
+.hint i{font-style:normal;color:#e5252b;font-weight:700}
+
+/* cards */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
 .cap{display:flex;gap:12px;align-items:flex-start}
-.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blu);color:#fff;font-weight:800;flex:none}
-.cap h3{margin:3px 0 4px;font-size:19px;line-height:1.2}
-.cap p{margin:0;color:var(--soft);font-size:16px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--blu) 14%,transparent);color:var(--blu);font-weight:800;font-size:15px;flex:none;margin-top:2px}
+.cap h3{margin:2px 0 3px;font-size:18px;line-height:1.25}
+.cap p{margin:0;color:var(--soft);font-size:15.5px}
 .cap b{color:var(--ink)}
-.shot{width:100%;max-width:270px;margin:auto auto 0;display:block;border-radius:26px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,18px)}
-.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tab{font:inherit;font-weight:800;font-size:clamp(15px,2.2vw,18px);line-height:1.2;padding:14px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
-.tab svg{flex:none;width:22px;height:22px}
-.tab[aria-selected=true]{background:var(--blu);border-color:var(--blu);color:#fff}
+.shot{width:100%;max-width:260px;margin:auto auto 0;display:block;border-radius:24px;border:1px solid var(--line)}
+.panel{padding-bottom:clamp(40px,6vw,72px)}
 .panel[hidden]{display:none}
-.next{display:inline-block;margin-top:28px;font:inherit;font-weight:800;font-size:18px;padding:16px 26px;border-radius:14px;border:0;background:var(--blu);color:#fff;cursor:pointer}
-footer{color:var(--soft);font-size:15px}
+.next{display:flex;justify-content:center;margin-top:28px}
+.next button{font:inherit;font-weight:800;font-size:18px;padding:16px 28px;border-radius:14px;border:0;background:var(--blu);color:#fff;cursor:pointer}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding:24px 0 40px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:1fr;gap:8px}
+ .shots{height:250px;margin-top:10px}
+ .shots img{width:150px}
+ .shots img:first-child{left:calc(50% - 160px)}.shots img:last-child{right:calc(50% - 160px)}
+ .pick{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+ .pick .n{width:32px;height:32px;font-size:16px}
+}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-  <p class="kick">My HeyBLU</p>
-  <h1>Every bullpen saved. Watch your pitcher get better.</h1>
-  <p>Free. Set it up once on your iPhone, then open it on any screen.</p>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1 class="name">My Hey<span>BLU</span></h1>
+    <p class="tag">Your own personal HeyBLU dashboard.</p>
+    <ul class="perks"><li class="free">Free</li><li>Every session saved</li><li>Every pitch charted</li><li>Progress over time</li></ul>
+  </div>
+  <div class="shots" aria-hidden="true">
+    <img src="/my-heyblu/images/09-heatmap.webp" alt="">
+    <img src="/my-heyblu/images/10-trend.webp" alt="">
+  </div>
 </div></header>
 
-<nav class="tabs" role="tablist" aria-label="Guide"><div class="wrap">
-  <button class="tab" role="tab" id="tab-account" aria-controls="account" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Create your free account</button>
-  <button class="tab" role="tab" id="tab-dashboard" aria-controls="dashboard" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Open your free dashboard</button>
+<section class="how"><div class="wrap"><h2>2 steps to get started</h2></div></section>
+<nav class="picker" role="tablist" aria-label="Steps"><div class="wrap">
+  <button class="pick" role="tab" id="tab-account" aria-controls="account" aria-selected="true"><span class="n">1</span><span><span class="t">Connect your iPhone</span><span class="s">In the HeyBLU app · 2 minutes</span></span></button>
+  <button class="pick" role="tab" id="tab-dashboard" aria-controls="dashboard" aria-selected="false"><span class="n">2</span><span><span class="t">See your dashboard</span><span class="s">Any phone, tablet or computer</span></span></button>
 </div></nav>
 
-<section class="band panel" id="account" role="tabpanel" aria-labelledby="tab-account"><div class="wrap">
-  <h2>Create your free HeyBLU account</h2>
-  <p class="lead">On your iPhone, one time, about two minutes. Tap what's circled in red.</p>
+<section class="panel" id="account" role="tabpanel" aria-labelledby="tab-account"><div class="wrap">
+  <p class="hint">Tap what's <i>circled in red</i>.</p>
   <div class="steps">
     <article class="step">
       <div class="cap"><span class="num">1</span><div><h3>Open the gear</h3><p>Top corner of the welcome screen.</p></div></div>
@@ -79,12 +117,11 @@ footer{color:var(--soft);font-size:15px}
       <img class="shot" src="/my-heyblu/images/06-track.webp" alt="Ready to Track screen with the facility circled" loading="lazy">
     </article>
   </div>
-  <button class="next" type="button">Next: open your free dashboard →</button>
+  <div class="next"><button type="button">Next: step 2 →</button></div>
 </div></section>
 
-<section class="band panel" id="dashboard" role="tabpanel" aria-labelledby="tab-dashboard" hidden><div class="wrap">
-  <h2>Your free HeyBLU dashboard</h2>
-  <p class="lead">Every session, on your phone, tablet or computer. Go to app.heyblu.ai.</p>
+<section class="panel" id="dashboard" role="tabpanel" aria-labelledby="tab-dashboard" hidden><div class="wrap">
+  <p class="hint">Go to <b>app.heyblu.ai</b> and sign in with the same Apple ID.</p>
   <div class="steps">
     <article class="step">
       <div class="cap"><span class="num">7</span><div><h3>Sign in with Apple</h3><p>Same Apple ID as your iPhone.</p></div></div>
@@ -105,14 +142,14 @@ footer{color:var(--soft);font-size:15px}
   </div>
 </div></section>
 
+<footer><div class="wrap">Only you see your sessions. Your facility sees only what you send to its board.</div></footer>
+
 <script>
-const tabs=[...document.querySelectorAll(".tab")];
-function show(id,scroll){tabs.forEach(t=>{const on=t.getAttribute("aria-controls")===id;t.setAttribute("aria-selected",on);document.getElementById(t.getAttribute("aria-controls")).hidden=!on});if(scroll)scrollTo({top:0,behavior:"smooth"})}
-tabs.forEach(t=>t.onclick=()=>{show(t.getAttribute("aria-controls"),true);history.replaceState(null,"","#"+t.getAttribute("aria-controls"))});
-document.querySelector(".next").onclick=()=>{show("dashboard",true);history.replaceState(null,"","#dashboard")};
+const tabs=[...document.querySelectorAll(".pick")];
+function show(id,scroll){tabs.forEach(t=>{const on=t.getAttribute("aria-controls")===id;t.setAttribute("aria-selected",on);document.getElementById(t.getAttribute("aria-controls")).hidden=!on});history.replaceState(null,"","#"+id);if(scroll)document.querySelector(".how").scrollIntoView({behavior:"smooth"})}
+tabs.forEach(t=>t.onclick=()=>show(t.getAttribute("aria-controls"),true));
+document.querySelector(".next button").onclick=()=>show("dashboard",true);
 if(location.hash==="#dashboard"){show("dashboard");addEventListener("load",()=>scrollTo(0,0))}
 </script>
-
-<footer class="band"><div class="wrap">Only you see your sessions. Your facility sees only what you send to its board.</div></footer>
 </body>
 </html>
