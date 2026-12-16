@@ -37,3 +37,13 @@ Baseball people judge an umpire's zone, not an average. Never report a mean or m
 3. **The real misses**: how many, and the worst, as in "2 of 10 off by up to 10 inches".
 
 Report "as used" first. Write `"` or "inches", never "in". Full rule: `heyblu-hq` → `docs/claude/STRIKE_ZONE_ACCURACY_RULE.md`.
+
+## Marketing copy rules (Rob, 2026-12-16)
+The homepage, every top-level page and every social post are marketing. Write them that way.
+- Lead with what the player or parent gets, not what the app does on screen. Benefits, not features.
+- Say each thing once. Never repeat the headline in the next sentence.
+- Short. A headline, one sentence, a button. No lists of what happens on screen.
+- Write for people who have never used HeyBLU.
+- Every line must make sense on its own. No filler like "Winter bullpens count too."
+- Device requirements, overheating, setup and limits go only in how-to, field guide and help pages.
+

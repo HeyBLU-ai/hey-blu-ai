@@ -95,8 +95,8 @@ Messaging spans **baseball and fast-pitch softball** youth. Keep copy inclusive 
 ## 6. Product Truths (Guardrails to Protect Reviews)
 
 - **iPhone / iOS only.**
-- **Outdoor daylight and indoor batting cages** (indoor launched in app v3.99, Dec 2026). Approved indoor line: *HeyBLU now works in indoor batting cages. Hear ball and strike calls, see pitch location and speed in MPH, and review your bullpen with the same reports you use outdoors.* Do **not** market for poorly lit night games. Do not invent a hard “8:00 AM–8:00 PM” clock rule. No indoor speed-accuracy comparisons (e.g. vs a radar) until a documented side-by-side test exists.
-- **Recommended device: iPhone 14 and newer** (Rob, 2026-12-13). Older iPhones can overheat on long sessions.
+- **Outdoor daylight and indoor batting cages** (indoor launched in app v3.99, Dec 2026). Indoor headline: *Own the Zone all year.* Indoor promise: an umpire for every bullpen, so pitchers show up to spring ready. Do **not** market for poorly lit night games. Do not invent a hard “8:00 AM–8:00 PM” clock rule. No indoor speed-accuracy comparisons (e.g. vs a radar) until a documented side-by-side test exists.
+- **Recommended device: iPhone 14 and newer** (Rob, 2026-12-13). Older iPhones can overheat on long sessions. This goes in how-to, field guide and help pages only, never on the homepage, top-level pages or social posts.
 - **Estimated MPH** — never radar-gun equivalent.
 - **Facility and indoor marketing (Rob, 2026-12-09):** say **MPH** or **top MPH**, never "estimated MPH". We don't apologize for MPH. Still never claim radar-gun equivalence.
 - **Follow Game** is live second-device viewing when a subscriber shares — **not** a second subscription.
@@ -157,3 +157,12 @@ When docs conflict: **live App Store paywall + shipped app gates** > this brand 
 ---
 
 *Last updated: July 2026.*
+
+## Marketing copy rules (Rob, 2026-12-16)
+The homepage, every top-level page and every social post are marketing.
+- Lead with what the player or parent gets. Benefits, not features or what happens on screen.
+- Say each thing once. Never repeat the headline in the next sentence.
+- Keep it short: a headline, one sentence, a button.
+- Write for people who have never used HeyBLU.
+- Every line must make sense on its own. No filler.
+- Device requirements, overheating, setup and limits go only in how-to, field guide and help pages.
