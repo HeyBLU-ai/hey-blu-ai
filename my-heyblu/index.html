@@ -28,7 +28,13 @@ h2{font-size:clamp(26px,3.5vw,32px);line-height:1.1;letter-spacing:-.02em;margin
 .cap p{margin:0;color:var(--soft);font-size:16px}
 .cap b{color:var(--ink)}
 .shot{width:100%;max-width:270px;margin:auto auto 0;display:block;border-radius:26px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.part+.part{border-top:1px solid var(--line)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,18px)}
+.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tab{font:inherit;font-weight:800;font-size:clamp(15px,2.2vw,18px);line-height:1.2;padding:14px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.tab svg{flex:none;width:22px;height:22px}
+.tab[aria-selected=true]{background:var(--blu);border-color:var(--blu);color:#fff}
+.panel[hidden]{display:none}
+.next{display:inline-block;margin-top:28px;font:inherit;font-weight:800;font-size:18px;padding:16px 26px;border-radius:14px;border:0;background:var(--blu);color:#fff;cursor:pointer}
 footer{color:var(--soft);font-size:15px}
 </style>
 </head>
@@ -39,9 +45,14 @@ footer{color:var(--soft);font-size:15px}
   <p>Free. Set it up once on your iPhone, then open it on any screen.</p>
 </div></header>
 
-<section class="band part"><div class="wrap">
-  <h2>On your iPhone</h2>
-  <p class="lead">One time, about two minutes. Tap what's circled in red.</p>
+<nav class="tabs" role="tablist" aria-label="Guide"><div class="wrap">
+  <button class="tab" role="tab" id="tab-account" aria-controls="account" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Create your free account</button>
+  <button class="tab" role="tab" id="tab-dashboard" aria-controls="dashboard" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Open your free dashboard</button>
+</div></nav>
+
+<section class="band panel" id="account" role="tabpanel" aria-labelledby="tab-account"><div class="wrap">
+  <h2>Create your free HeyBLU account</h2>
+  <p class="lead">On your iPhone, one time, about two minutes. Tap what's circled in red.</p>
   <div class="steps">
     <article class="step">
       <div class="cap"><span class="num">1</span><div><h3>Open the gear</h3><p>Top corner of the welcome screen.</p></div></div>
@@ -52,8 +63,8 @@ footer{color:var(--soft);font-size:15px}
       <img class="shot" src="/my-heyblu/images/02-sign-in.webp" alt="Setup screen with Sign in with Apple circled" loading="lazy">
     </article>
     <article class="step">
-      <div class="cap"><span class="num">3</span><div><h3>Use your usual Apple ID</h3><p>Tap <b>Continue</b>. Use the same Apple ID on the web later.</p></div></div>
-      <img class="shot" src="/my-heyblu/images/03-apple-id.webp" alt="Apple's sign-in sheet sliding up" loading="lazy">
+      <div class="cap"><span class="num">3</span><div><h3>Use your usual Apple ID</h3><p>Tap <b>Sign In</b>. Use the same Apple ID on the web later.</p></div></div>
+      <img class="shot" src="/my-heyblu/images/03-apple-id.webp" alt="Apple's sign-in sheet with Sign In circled" loading="lazy">
     </article>
     <article class="step">
       <div class="cap"><span class="num">4</span><div><h3>Say yes</h3><p>Tap <b>Yes, back up my sessions</b>. Video stays on your phone.</p></div></div>
@@ -68,11 +79,12 @@ footer{color:var(--soft);font-size:15px}
       <img class="shot" src="/my-heyblu/images/06-track.webp" alt="Ready to Track screen with the facility circled" loading="lazy">
     </article>
   </div>
+  <button class="next" type="button">Next: open your free dashboard →</button>
 </div></section>
 
-<section class="band part"><div class="wrap">
-  <h2>On any screen</h2>
-  <p class="lead">Phone, tablet or computer. Go to app.heyblu.ai.</p>
+<section class="band panel" id="dashboard" role="tabpanel" aria-labelledby="tab-dashboard" hidden><div class="wrap">
+  <h2>Your free HeyBLU dashboard</h2>
+  <p class="lead">Every session, on your phone, tablet or computer. Go to app.heyblu.ai.</p>
   <div class="steps">
     <article class="step">
       <div class="cap"><span class="num">7</span><div><h3>Sign in with Apple</h3><p>Same Apple ID as your iPhone.</p></div></div>
@@ -92,6 +104,14 @@ footer{color:var(--soft);font-size:15px}
     </article>
   </div>
 </div></section>
+
+<script>
+const tabs=[...document.querySelectorAll(".tab")];
+function show(id,scroll){tabs.forEach(t=>{const on=t.getAttribute("aria-controls")===id;t.setAttribute("aria-selected",on);document.getElementById(t.getAttribute("aria-controls")).hidden=!on});if(scroll)scrollTo({top:0,behavior:"smooth"})}
+tabs.forEach(t=>t.onclick=()=>{show(t.getAttribute("aria-controls"),true);history.replaceState(null,"","#"+t.getAttribute("aria-controls"))});
+document.querySelector(".next").onclick=()=>{show("dashboard",true);history.replaceState(null,"","#dashboard")};
+if(location.hash==="#dashboard"){show("dashboard");addEventListener("load",()=>scrollTo(0,0))}
+</script>
 
 <footer class="band"><div class="wrap">Only you see your sessions. Your facility sees only what you send to its board.</div></footer>
 </body>
