@@ -95,7 +95,8 @@ Messaging spans **baseball and fast-pitch softball** youth. Keep copy inclusive 
 ## 6. Product Truths (Guardrails to Protect Reviews)
 
 - **iPhone / iOS only.**
-- **Outdoor daylight first.** Dusk can work occasionally; do **not** market for indoor cages or poorly lit night games. Do not invent a hard “8:00 AM–8:00 PM” clock rule — say outdoor daylight.
+- **Outdoor daylight and indoor batting cages** (indoor launched in app v3.99, Dec 2026). Approved indoor line: *HeyBLU now works in indoor batting cages. Hear ball and strike calls, see pitch location and speed in MPH, and review your bullpen with the same reports you use outdoors.* Do **not** market for poorly lit night games. Do not invent a hard “8:00 AM–8:00 PM” clock rule. No indoor speed-accuracy comparisons (e.g. vs a radar) until a documented side-by-side test exists.
+- **Recommended device: iPhone 14 and newer** (Rob, 2026-12-13). Older iPhones can overheat on long sessions.
 - **Estimated MPH** — never radar-gun equivalent.
 - **Facility and indoor marketing (Rob, 2026-12-09):** say **MPH** or **top MPH**, never "estimated MPH". We don't apologize for MPH. Still never claim radar-gun equivalence.
 - **Follow Game** is live second-device viewing when a subscriber shares — **not** a second subscription.
