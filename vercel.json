@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/(faq|help|pricing|about|support|coaches|facilities|how-to|field-guide|field-kit|gear|daily-20|daily20|compare|smart-field|home2|home3|softball|betablu|zone|own|terms|privacy)",
+      "source": "/(faq|help|pricing|about|support|coaches|facilities|how-to|field-guide|field-kit|gear|daily-20|daily20|compare|smart-field|home2|home3|softball|betablu|zone|own|terms|privacy|my-heyblu)",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
         { "key": "Pragma", "value": "no-cache" },
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "source": "/(faq|help|pricing|about|support|coaches|facilities|how-to|field-guide|field-kit|gear|daily-20|daily20|compare|smart-field|home2|home3|softball|betablu|zone|own|terms|privacy)/(.*)",
+      "source": "/(faq|help|pricing|about|support|coaches|facilities|how-to|field-guide|field-kit|gear|daily-20|daily20|compare|smart-field|home2|home3|softball|betablu|zone|own|terms|privacy|my-heyblu)/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
         { "key": "Pragma", "value": "no-cache" },
@@ -200,6 +200,8 @@
     { "src": "coaches/index.html", "use": "@vercel/static" },
     { "src": "facilities/index.html", "use": "@vercel/static" },
     { "src": "facilities/how-it-works/index.html", "use": "@vercel/static" },
+    { "src": "my-heyblu/index.html", "use": "@vercel/static" },
+    { "src": "my-heyblu/images/**", "use": "@vercel/static" },
     { "src": "field-kit/index.html", "use": "@vercel/static" },
     { "src": "smart-field/index.html", "use": "@vercel/static" },
     { "src": "zone/index.html", "use": "@vercel/static" },
@@ -338,6 +340,9 @@
     { "src": "/facilities/", "dest": "/facilities/index.html" },
     { "src": "/facilities/how-it-works", "dest": "/facilities/how-it-works/index.html" },
     { "src": "/facilities/how-it-works/", "dest": "/facilities/how-it-works/index.html" },
+    { "src": "/my-heyblu", "dest": "/my-heyblu/index.html" },
+    { "src": "/my-heyblu/", "dest": "/my-heyblu/index.html" },
+    { "src": "/my-heyblu/images/(.*)", "dest": "/my-heyblu/images/$1" },
     { "src": "/field-kit", "dest": "/field-kit/index.html" },
     { "src": "/field-kit/", "dest": "/field-kit/index.html" },
     { "src": "/field-kit/(.*)", "dest": "/field-kit/$1" },
