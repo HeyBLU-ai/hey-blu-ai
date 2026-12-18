@@ -5,7 +5,7 @@
 (function () {
     var DEFAULT_PRICING = {
         trialDays: 14,
-        showPublicAmounts: true,
+        showPublicAmounts: false,
         monthlyUSD: 12.99,
         annualUSD: 79.99,
         launchRateLabel: '',
@@ -45,7 +45,7 @@
             if (priceFootnote) priceFootnote.classList.add('hidden');
             priceDisplay.textContent = 'Monthly or annual';
             if (priceNote) {
-                priceNote.textContent = 'Current price shown in the app when you subscribe.';
+                priceNote.textContent = 'Current price shown in the App Store when you subscribe.';
             }
             return;
         }

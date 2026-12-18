@@ -8,8 +8,8 @@
  */
 window.HEYBLU_PRICING = {
     trialDays: 14,
-    /** Set false again if a future App Store price test needs $ hidden site-wide. */
-    showPublicAmounts: true,
+    /** false while the Dec 2026 RevenueCat price test runs ($79.99/$12.99 vs $149.99/$24.99): no $ on the site. */
+    showPublicAmounts: false,
     monthlyUSD: 12.99,
     annualUSD: 79.99,
     /** Empty hides the "Launch pricing" badge — current price is standard, not introductory. */
